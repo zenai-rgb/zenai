@@ -8,12 +8,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'PT Serif', serif;
             color: #333;
@@ -25,14 +21,9 @@
             flex-direction: column;
             min-height: 100vh;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Header */
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
         header {
             background: linear-gradient(to bottom, #0039a4, #002b7a);
             color: white;
@@ -41,403 +32,179 @@
             position: relative;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            justify-content: center;
-            margin-top: 10px;
-        }
+        .logo { display: flex; align-items: center; gap: 25px; justify-content: center; margin-top: 10px; }
         .logo-img {
-            width: 120px;
-            height: 120px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            width: 120px; height: 120px; background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            padding: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
-        .logo-img img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            text-align: center;
-        }
-        .logo-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            font-family: 'Roboto', sans-serif;
-        }
-        .logo-subtitle {
-            font-size: 1.1rem;
-            opacity: 0.95;
-            font-family: 'Roboto', sans-serif;
-        }
+        .logo-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .logo-text { display: flex; flex-direction: column; text-align: center; }
+        .logo-title { font-size: 1.8rem; font-weight: 700; font-family: 'Roboto', sans-serif; }
+        .logo-subtitle { font-size: 1.1rem; opacity: 0.95; font-family: 'Roboto', sans-serif; }
 
         .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: white;
-            text-decoration: none;
-            font-family: 'Roboto', sans-serif;
-            font-weight: 600;
-            padding: 10px 20px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.15);
-            transition: background 0.3s ease;
-            position: absolute;
-            top: 20px;
-            left: 20px;
+            display: inline-flex; align-items: center; gap: 8px; color: white;
+            text-decoration: none; font-family: 'Roboto', sans-serif; font-weight: 600;
+            padding: 10px 20px; border-radius: 6px; background: rgba(255, 255, 255, 0.15);
+            transition: background 0.3s ease; position: absolute; top: 20px; left: 20px;
         }
-        .back-link:hover {
-            background: rgba(255, 255, 255, 0.3);
-            text-decoration: none;
-        }
+        .back-link:hover { background: rgba(255, 255, 255, 0.3); text-decoration: none; }
 
-        /* Main content */
-        main {
-            flex: 1;
-        }
-        
-        .section {
-            padding: 80px 0;
-        }
-        
-        .section-light {
-            background: rgba(255, 255, 255, 0.9);
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        
+        main { flex: 1; }
+        .section { padding: 80px 0; }
+        .section-light { background: rgba(255, 255, 255, 0.9); }
+        .section-title { text-align: center; margin-bottom: 30px; }
         .section-title h2 {
-            font-size: 2.2rem;
-            color: #002b7a;
-            margin-bottom: 20px;
-            position: relative;
-            display: inline-block;
+            font-size: 2.2rem; color: #002b7a; margin-bottom: 20px;
+            position: relative; display: inline-block;
         }
-        
         .section-title h2:after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: #FF7F50;
-            border-radius: 2px;
+            content: ''; position: absolute; bottom: -15px; left: 50%;
+            transform: translateX(-50%); width: 80px; height: 4px;
+            background: #FF7F50; border-radius: 2px;
         }
 
-        /* Фильтры */
         .filters {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            margin-bottom: 40px;
+            background: white; padding: 20px; border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); margin-bottom: 40px;
         }
-
-        .filter-group {
-            margin-bottom: 15px;
-        }
-
+        .filter-group { margin-bottom: 15px; }
         .filter-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #002b7a;
-            font-family: 'Roboto', sans-serif;
+            display: block; margin-bottom: 8px; font-weight: 600;
+            color: #002b7a; font-family: 'Roboto', sans-serif;
         }
-
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
         select, button {
-            padding: 8px 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-family: 'Roboto', sans-serif;
-            font-size: 14px;
+            padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px;
+            font-family: 'Roboto', sans-serif; font-size: 14px;
         }
 
         .letter-btn {
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f0f0f0;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.2s;
+            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+            background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px;
+            cursor: pointer; font-weight: bold; transition: all 0.2s;
         }
+        .letter-btn:hover, .letter-btn.active { background: #002b7a; color: white; }
 
-        .letter-btn:hover, .letter-btn.active {
-            background: #002b7a;
-            color: white;
-        }
-
-        /* Стили для сотрудников */
         .staff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; max-width: 1000px; margin: 0 auto;
         }
 
         .staff-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
-            opacity: 1;
-            transform: translateY(0);
-            position: relative;
-            overflow: hidden;
+            background: white; border-radius: 10px; padding: 30px; text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); transition: transform 0.3s ease;
+            opacity: 1; transform: translateY(0); position: relative; overflow: hidden;
+            border: 4px solid transparent;
         }
+        .staff-card.hidden { display: none; }
+        .staff-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); }
 
-        .staff-card.hidden {
-            display: none;
-        }
+        /* Бывшие сотрудники (голубые в документе) */
+        .staff-card.former { border: 4px dashed #9ec9e2; }
+        .staff-card.former .staff-photo { filter: grayscale(60%); }
 
-        .staff-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Стили для бывших сотрудников (голубые в документе) */
-        .staff-card.former {
-            border: 2px dashed #888;
-            opacity: 0.85;
-        }
-        .staff-card.former .staff-description {
-            color: #666;
-            font-style: italic;
-        }
-
-        /* Стили для погибших сотрудников (серые в документе) */
+        /* Погибшие сотрудники (серые в документе) — красная лента по контуру */
         .staff-card.deceased {
-            border: 4px solid #d52b1e !important;
-            box-shadow: 0 5px 20px rgba(213, 43, 30, 0.2);
+            border: 4px solid #d52b1e;
+            box-shadow: 0 5px 20px rgba(213, 43, 30, 0.25);
         }
         .staff-card.deceased::after {
-            content: "ПОГИБШИЙ";
-            position: absolute;
-            top: 25px;
-            right: -35px;
+            content: "ПОГИБШИЙ СОТРУДНИК";
+            position: absolute; top: 28px; right: -58px;
             transform: rotate(45deg);
-            background: #d52b1e;
-            color: white;
-            padding: 5px 40px;
-            font-size: 12px;
-            font-weight: bold;
+            background: #d52b1e; color: white;
+            padding: 5px 60px; font-size: 11px; font-weight: bold;
             box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-            font-family: 'Roboto', sans-serif;
-            letter-spacing: 1px;
+            font-family: 'Roboto', sans-serif; letter-spacing: 1px;
+            white-space: nowrap;
         }
-        .staff-card.deceased .staff-description {
-            color: #d52b1e;
-            font-weight: bold;
+        .staff-card.deceased .staff-photo {
+            background: linear-gradient(135deg, #444, #777);
         }
 
         .staff-photo {
-            width: 100px;
-            height: 100px;
+            width: 100px; height: 100px;
             background: linear-gradient(135deg, #002b7a, #0039a4);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
             margin: 0 auto 20px;
         }
-
-        .staff-photo i {
-            font-size: 2.5rem;
-            color: white;
-        }
+        .staff-photo i { font-size: 2.5rem; color: white; }
 
         .staff-info h3 {
-            color: #002b7a;
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-            font-weight: 600;
-            font-family: 'Roboto', sans-serif;
+            color: #002b7a; margin-bottom: 10px; font-size: 1.3rem;
+            font-weight: 600; font-family: 'Roboto', sans-serif;
         }
-
         .staff-position {
-            color: #d52b1e;
-            font-weight: 600;
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-            font-family: 'Roboto', sans-serif;
+            color: #d52b1e; font-weight: 600; margin-bottom: 10px;
+            font-size: 1.1rem; font-family: 'Roboto', sans-serif;
+        }
+        .staff-description {
+            color: #666; margin-bottom: 15px; line-height: 1.5;
+            font-size: 0.95rem; font-family: 'Roboto', sans-serif;
         }
 
-        .staff-description {
-            color: #666;
-            margin-bottom: 20px;
-            line-height: 1.5;
-            font-size: 0.95rem;
-            font-family: 'Roboto', sans-serif;
+        .staff-status-former {
+            color: #5588aa; font-style: italic; font-size: 0.9rem;
+            margin-bottom: 15px; font-family: 'Roboto', sans-serif;
+        }
+        .staff-status-deceased {
+            color: #d52b1e; font-weight: 700; font-size: 0.95rem;
+            margin-bottom: 15px; font-family: 'Roboto', sans-serif;
+            text-transform: uppercase; letter-spacing: 0.5px;
         }
 
         .staff-btn {
-            background: #002b7a;
-            color: white;
-            padding: 10px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.3s ease;
-            display: inline-block;
-            font-family: 'Roboto', sans-serif;
-            font-size: 0.95rem;
+            background: #002b7a; color: white; padding: 10px 25px; border-radius: 6px;
+            text-decoration: none; font-weight: 600; transition: background 0.3s ease;
+            display: inline-block; font-family: 'Roboto', sans-serif; font-size: 0.95rem;
         }
+        .staff-btn:hover { background: #0039a4; text-decoration: none; }
 
-        .staff-btn:hover {
-            background: #0039a4;
-            text-decoration: none;
-        }
-
-        /* Стили для активистов */
         .activists-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            max-width: 900px;
-            margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px; max-width: 900px; margin: 0 auto;
         }
-
         .activist-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
+            background: white; border-radius: 10px; padding: 30px; text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); transition: transform 0.3s ease;
         }
-
-        .activist-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
+        .activist-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); }
         .activist-icon {
-            width: 80px;
-            height: 80px;
+            width: 80px; height: 80px;
             background: linear-gradient(135deg, #d52b1e, #ff6b6b);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
             margin: 0 auto 20px;
         }
-
-        .activist-icon i {
-            font-size: 2rem;
-            color: white;
-        }
-
+        .activist-icon i { font-size: 2rem; color: white; }
         .activist-info h3 {
-            color: #002b7a;
-            margin-bottom: 15px;
-            font-size: 1.3rem;
-            font-weight: 600;
-            font-family: 'Roboto', sans-serif;
+            color: #002b7a; margin-bottom: 15px; font-size: 1.3rem;
+            font-weight: 600; font-family: 'Roboto', sans-serif;
         }
-
         .activist-info p {
-            color: #666;
-            margin-bottom: 20px;
-            line-height: 1.5;
-            font-size: 0.95rem;
-            font-family: 'Roboto', sans-serif;
+            color: #666; margin-bottom: 20px; line-height: 1.5;
+            font-size: 0.95rem; font-family: 'Roboto', sans-serif;
         }
-
         .activist-btn {
-            background: #d52b1e;
-            color: white;
-            padding: 10px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.3s ease;
-            display: inline-block;
-            font-family: 'Roboto', sans-serif;
-            font-size: 0.95rem;
+            background: #d52b1e; color: white; padding: 10px 25px; border-radius: 6px;
+            text-decoration: none; font-weight: 600; transition: background 0.3s ease;
+            display: inline-block; font-family: 'Roboto', sans-serif; font-size: 0.95rem;
         }
+        .activist-btn:hover { background: #b22222; text-decoration: none; }
 
-        .activist-btn:hover {
-            background: #b22222;
-            text-decoration: none;
-        }
-
-        /* Адаптивность */
         @media (max-width: 768px) {
-            .logo {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .logo-img {
-                width: 100px;
-                height: 100px;
-            }
-            .logo-title {
-                font-size: 1.5rem;
-            }
-            .logo-subtitle {
-                font-size: 1rem;
-            }
-            .back-link {
-                position: static;
-                margin: 15px auto 0;
-                justify-content: center;
-                width: fit-content;
-            }
-            
-            .staff-grid,
-            .activists-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .staff-card,
-            .activist-card {
-                padding: 20px;
-            }
-            
-            .section-title h2 {
-                font-size: 1.8rem;
-            }
-
-            .filter-row {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .letter-btn {
-                width: auto;
-                min-width: 36px;
-            }
+            .logo { flex-direction: column; gap: 15px; }
+            .logo-img { width: 100px; height: 100px; }
+            .logo-title { font-size: 1.5rem; }
+            .logo-subtitle { font-size: 1rem; }
+            .back-link { position: static; margin: 15px auto 0; justify-content: center; width: fit-content; }
+            .staff-grid, .activists-grid { grid-template-columns: 1fr; gap: 20px; }
+            .staff-card, .activist-card { padding: 20px; }
+            .section-title h2 { font-size: 1.8rem; }
+            .filter-row { flex-direction: column; align-items: flex-start; }
+            .letter-btn { width: auto; min-width: 36px; }
         }
     </style>
 </head>
@@ -466,7 +233,6 @@
                     <h2>Наши сотрудники</h2>
                 </div>
 
-                <!-- Фильтры -->
                 <div class="filters">
                     <div class="filter-group">
                         <label>Сортировка:</label>
@@ -483,9 +249,7 @@
                     </div>
                     <div class="filter-group">
                         <label>Фильтр по первой букве фамилии:</label>
-                        <div class="filter-row" id="letterFilter">
-                            <!-- Будет заполнено JS -->
-                        </div>
+                        <div class="filter-row" id="letterFilter"></div>
                     </div>
                     <div class="filter-group">
                         <label>Фильтр по региону / направлению:</label>
@@ -498,12 +262,8 @@
                     </div>
                 </div>
 
-                <!-- Сотрудники -->
-                <div class="staff-grid" id="staffGrid">
-                    <!-- Карточки будут вставлены JS -->
-                </div>
+                <div class="staff-grid" id="staffGrid"></div>
 
-                <!-- Активисты -->
                 <div id="activ" style="margin-top: 80px;">
                     <div class="section-title">
                         <h2>Активисты</h2>
@@ -526,97 +286,97 @@
     </main>
 
     <script>
-        // Массив данных сотрудников (Обновлен согласно документу. 
-        // Измените status: "active" на "former" или "deceased" для нужных сотрудников)
+        // status: "active" — действующий | "former" — голубой в документе | "deceased" — серый в документе
         const staffData = [
             { name: "Бояркин Антон Валерьевич", position: "Президент организации", number: "77-00001 АА-00191", status: "active" },
             { name: "Курылев Андрей Владимирович", position: "Первый Вице-президент организации", number: "Номер не присвоен", status: "active" },
             { name: "Таран Дмитрий Михайлович", position: "Заместитель Президента организации по вопросам образования", number: "Номер не присвоен", status: "active" },
-            { name: "Аркатов Василий Иванович", position: "Заместитель Президента организации по Республике Крым, Севастополю и ЛНР", number: "77-00059 АА-00 277", status: "active" },
-            { name: "Вашаев Абу Магомедович", position: "Заместитель Президента организации по СКФО", number: "77-00012 АА-00 238", status: "active" },
-            { name: "Исламов Камал Ибрагимович", position: "Заместитель Президента организации по СФО", number: "78-00001 АА-00 280", status: "active" },
-            { name: "Поленчук Тамара Андреевна", position: "Заместитель Президента организации по вопросам экономики и финансов", number: "77-00009 АА-002 84", status: "active" },
-            { name: "Корнеев Юрий Борисович", position: "Заместитель Президента организации по Сибирскому Федеральному округу", number: "77-00074 АА-00 274", status: "active" },
-            { name: "Губашев Апти Махмутович", position: "Заместитель Президента организации по кадровым вопросам", number: "77-00038 АА-00 2 88", status: "active" },
-            { name: "Сенчуров Сергей Валерьевич", position: "Заместитель Президента организации по работе с силовыми ведомствами", number: "77-00067 АА-00 25 5", status: "active" },
-            { name: "Турлуев Саид-Хасан Баудинович", position: "Заместитель Президента организации по СКФО", number: "77-00057 АА-00120", status: "active" },
+            { name: "Аркатов Василий Иванович", position: "Заместитель Президента организации по Республике Крым, Севастополю и ЛНР", number: "77-00059 АА-00277", status: "active" },
+            { name: "Вашаев Абу Магомедович", position: "Заместитель Президента организации по СКФО", number: "77-00012 АА-00238", status: "active" },
+            { name: "Исламов Камал Ибрагимович", position: "Заместитель Президента организации по СФО", number: "78-00001 АА-00280", status: "active" },
+            { name: "Поленчук Тамара Андреевна", position: "Заместитель Президента организации по вопросам экономики и финансов", number: "77-00009 АА-00284", status: "active" },
+            { name: "Корнеев Юрий Борисович", position: "Заместитель Президента организации по Сибирскому Федеральному округу", number: "77-00074 АА-00274", status: "deceased" },
+            { name: "Губашев Апти Махмутович", position: "Заместитель Президента организации по кадровым вопросам", number: "77-00038 АА-00288", status: "active" },
+            { name: "Сенчуров Сергей Валерьевич", position: "Заместитель Президента организации по работе с силовыми ведомствами", number: "77-00067 АА-00255", status: "active" },
+            { name: "Турлуев Саид-Хасан Баудинович", position: "Заместитель Президента организации по СКФО", number: "77-00057 АА-00120", status: "former" },
             { name: "Сурхаева Эмма Шарановна", position: "Заместитель Президента организации по СКФО", number: "26-00001 СК-00246", status: "active" },
             { name: "Черивмурзаев Абдулла Магомедович", position: "Заместитель Президента организации по Республике Дагестан", number: "77-00088 АА-00249", status: "active" },
-            { name: "Кудусов Абдула Ахмедович", position: "Заместитель Президента организации по вопросам экономической безопасности и противодействия коррупции", number: "77-00095 АА- 00287", status: "active" },
+            { name: "Кудусов Абдула Ахмедович", position: "Заместитель Президента организации по вопросам экономической безопасности и противодействия коррупции", number: "77-00095 АА-00287", status: "active" },
             { name: "Умхаджиев Малик Канаевич", position: "Заместитель Президента организации по Уральскому федеральному округу", number: "77-00094 АА-00286", status: "active" },
             { name: "Иванов Юрий Анатольевич", position: "Заместитель Президента организации по ЮФО", number: "77-00080 АА-00224", status: "active" },
-            { name: "Омаров Магомедрасул Курбанович", position: "Заместитель Президента организации по ЮФО", number: "77-00084 АА-00 307", status: "active" },
+            { name: "Омаров Магомедрасул Курбанович", position: "Заместитель Президента организации по ЮФО", number: "77-00084 АА-00307", status: "active" },
             { name: "Дегтярёв Вячеслав Николаевич", position: "Советник Президента организации", number: "77-00044 АА-00283", status: "active" },
             { name: "Гурьев Михаил Константинович", position: "Советник Президента организации по вопросам информационной безопасности", number: "77-00049 АА-00148", status: "active" },
             { name: "Дутов Андрей Владимирович", position: "Советник Президента организации по связям с общественностью", number: "77-00005 АА-00232", status: "active" },
-            { name: "Хасбулатов Аслан Вахаевич", position: "Советник Президента организации по СКФО", number: "95-00020 РЧ-00186", status: "active" },
-            { name: "Магомадов Лом-Али Элимхаджиевич", position: "Советник Президента организации по СКФО", number: "95-00025 РЧ-00209", status: "active" },
-            { name: "Муртазалиев Зелимхан Рамзанович", position: "Советник Президента организации по СКФО", number: "95-00026 РЧ-00210", status: "active" },
-            { name: "Дёргай Вячеслав Андреевич", position: "Советник Президента организации", number: "77-00072 АА-00183", status: "active" },
+            { name: "Хасбулатов Аслан Вахаевич", position: "Советник Президента организации по СКФО", number: "95-00020 РЧ-00186", status: "former" },
+            { name: "Магомадов Лом-Али Элимхаджиевич", position: "Советник Президента организации по СКФО", number: "95-00025 РЧ-00209", status: "former" },
+            { name: "Муртазалиев Зелимхан Рамзанович", position: "Советник Президента организации по СКФО", number: "95-00026 РЧ-00210", status: "former" },
+            { name: "Дёргай Вячеслав Андреевич", position: "Советник Президента организации", number: "77-00072 АА-00183", status: "former" },
             { name: "Павлов Дмитрий Вячеславович", position: "Советник Президента организации по Москве и Московской области", number: "77-00036 АА-00266", status: "active" },
             { name: "Айдамиров Уваха Вагаевич", position: "Советник Президента организации по СКФО", number: "95-00002 РЧ-00268", status: "active" },
             { name: "Измайлов Батыр Баширович", position: "Советник Президента организации по СКФО", number: "77-00062 АА-00237", status: "active" },
-            { name: "Махмудов Исраил Духуевич", position: "Советник Президента организации по СКФО", number: "95-00024 РЧ-00208", status: "active" },
-            { name: "Магамаев Кирим Ломалиевич", position: "Советник заместителя Президента организации по СКФО", number: "95-00023 РЧ-00207", status: "active" },
+            { name: "Махмудов Исраил Духуевич", position: "Советник Президента организации по СКФО", number: "95-00024 РЧ-00208", status: "former" },
+            { name: "Магамаев Кирим Ломалиевич", position: "Советник заместителя Президента организации по СКФО", number: "95-00023 РЧ-00207", status: "former" },
             { name: "Шахгириев Тамирлан Данилбекович", position: "Председатель р/о по Чеченской Республике", number: "95-00009 РЧ-00247", status: "active" },
-            { name: "Галимова Вера Николаевна", position: "Председатель р/о по г. Екатеринбургу", number: "66-00001 ЕО-00177", status: "active" },
+            { name: "Галимова Вера Николаевна", position: "Председатель р/о по г. Екатеринбургу", number: "66-00001 ЕО-00177", status: "former" },
             { name: "Абдулмуслимов Шакир Арсаланбекович", position: "Руководитель управления собственной безопасности организации по Южному федеральному округу", number: "08-00004 АА-00285", status: "active" },
-            { name: "Закаев Амирхан Хусаинович", position: "Помощник председателя р/о по Ставропольскому Краю", number: "26-00007 СК-00192", status: "active" },
-            { name: "Закаев Алимхан Хусаинович", position: "Председатель р/о по Ивановской обл. г. Иваново", number: "37-00001 ИО-00160", status: "active" },
+            { name: "Закаев Амирхан Хусаинович", position: "Помощник председателя р/о по Ставропольскому Краю", number: "26-00007 СК-00192", status: "former" },
+            { name: "Закаев Алимхан Хусаинович", position: "Председатель р/о по Ивановской обл. г. Иваново", number: "37-00001 ИО-00160", status: "former" },
             { name: "Чимиков Вахарсултан Абдурахманович", position: "Председатель р/о по Республике Дагестан", number: "05-00001 РД-00250", status: "active" },
-            { name: "Грошев Дмитрий Оскарович", position: "Заместитель начальника департамента по взаимодействию с силовыми ведомствами", number: "77-00007 АА-00194", status: "active" },
-            { name: "Айдамиров Зелимхан Увахаевич", position: "Заместитель председателя р/о по Чеченской Республике", number: "95-00019 РЧ-00175", status: "active" },
+            { name: "Грошев Дмитрий Оскарович", position: "Заместитель начальника департамента по взаимодействию с силовыми ведомствами", number: "77-00007 АА-00194", status: "deceased" },
+            { name: "Айдамиров Зелимхан Увахаевич", position: "Заместитель председателя р/о по Чеченской Республике", number: "95-00019 РЧ-00175", status: "former" },
             { name: "Абдурзаков Султан Магометович", position: "1-й заместитель председателя р/о по Чеченской Республике", number: "95-00014 РЧ-00260", status: "active" },
             { name: "Гасанов Роман Алиевич", position: "Заместитель начальника департамента экономики", number: "77-00041 АА-00243", status: "active" },
             { name: "Баталов Аслан Мусаевич", position: "Заместитель председателя р/о по Ставропольскому Краю", number: "26-00003 СК-00245", status: "active" },
-            { name: "Петросян Артур Вагикович", position: "Руководитель оперативного отдела организации по Краснодарскому Краю", number: "23-00027 КК-00234", status: "active" },
-            { name: "Хумаидов Арби Обуевич", position: "Заместитель председателя р/о по Чеченской Республике", number: "95-00005 РЧ- 00256", status: "active" },
+            { name: "Петросян Артур Вагикович", position: "Руководитель оперативного отдела организации по Краснодарскому Краю", number: "23-00027 КК-00234", status: "former" },
+            { name: "Хумаидов Арби Обуевич", position: "Заместитель председателя р/о по Чеченской Республике", number: "95-00005 РЧ-00256", status: "active" },
             { name: "Задаев Роман Шахрадинович", position: "Заместитель председателя р/о по Чеченской Республике по вопросам здравоохранения", number: "95-00019 РЧ-00240", status: "active" },
             { name: "Хворостов Алексей Николаевич", position: "Руководитель юридического департамента организации", number: "77-00086 АА-00241", status: "active" },
             { name: "Сосна Никита Викторович", position: "Руководитель юридического Департамента организации по Москве и Московской области", number: "77-00090 АА-00251", status: "active" },
             { name: "Сосна Матвей Никитич", position: "Руководитель отдела информационной безопасности", number: "77-00089 АО-00252", status: "active" },
-            { name: "Мачитова Элина Абуевна", position: "Руководитель юридического Департамента по Республике Дагестан", number: "05-00015 РД-00217", status: "active" },
-            { name: "Кучуро Сергей Владимирович", position: "Помощник советника Президента организации по вопросам информационной безопасности", number: "77-00056 АА-002 93", status: "active" },
-            { name: "Айдамиров Саид-Эмин Увахаевич", position: "Руководитель отдела собственной безопасности организации по Ставропольскому Краю", number: "95-00018 РЧ-00 306", status: "active" },
-            { name: "Хадаева Мадина Хусейновна", position: "Заместитель председателя р/о организации по Чеченской Республике", number: "95-00014 РЧ-00 2 63", status: "active" },
-            { name: "Бадалян Саркис Григорьевич", position: "Советник заместителя президента организации по ЮФО", number: "77-00081 АА-00225", status: "active" },
-            { name: "Григорян Армен Робертович", position: "Советник заместителя президента организации по ЮФО", number: "77-00082 АА-00226", status: "active" },
-            { name: "Григорян Кристина Вагатовна", position: "Заместитель председателя р/о по Краснодарскому Краю", number: "23-00010 КК-00227", status: "active" },
-            { name: "Саросек Евгений Михайлович", position: "Старший инспектор Контрольно Ревизионной Комиссии", number: "77-00070 АА-00181", status: "active" },
-            { name: "Узун Василий Иванович", position: "Начальник управления за качеством гражданского и промышленного строительства", number: "77-00071 АА-00183", status: "active" },
-            { name: "Стульнев Сергей Александрович", position: "Руководитель Департамента жилищно-коммунального хозяйства", number: "23-00023 КК-00 2 98", status: "active" },
-            { name: "Григорьева Светлана Валериевна", position: "Руководитель Департамента социальных проектов", number: "77-00060 АА-00253", status: "active" },
+            { name: "Мачитова Элина Абуевна", position: "Руководитель юридического Департамента по Республике Дагестан", number: "05-00015 РД-00217", status: "former" },
+            { name: "Кучуро Сергей Владимирович", position: "Помощник советника Президента организации по вопросам информационной безопасности", number: "77-00056 АА-00293", status: "active" },
+            { name: "Айдамиров Саид-Эмин Увахаевич", position: "Руководитель отдела собственной безопасности организации по Ставропольскому Краю", number: "95-00018 РЧ-00306", status: "active" },
+            { name: "Хадаева Мадина Хусейновна", position: "Заместитель председателя р/о организации по Чеченской Республике", number: "95-00014 РЧ-00263", status: "active" },
+            { name: "Бадалян Саркис Григорьевич", position: "Советник заместителя президента организации по ЮФО", number: "77-00081 АА-00225", status: "former" },
+            { name: "Григорян Армен Робертович", position: "Советник заместителя президента организации по ЮФО", number: "77-00082 АА-00226", status: "former" },
+            { name: "Григорян Кристина Вагатовна", position: "Заместитель председателя р/о по Краснодарскому Краю", number: "23-00010 КК-00227", status: "former" },
+            { name: "Саросек Евгений Михайлович", position: "Старший инспектор Контрольно Ревизионной Комиссии", number: "77-00070 АА-00181", status: "former" },
+            { name: "Узун Василий Иванович", position: "Начальник управления за качеством гражданского и промышленного строительства", number: "77-00071 АА-00183", status: "former" },
+            { name: "Стульнев Сергей Александрович", position: "Руководитель Департамента жилищно-коммунального хозяйства", number: "23-00023 КК-00298", status: "active" },
+            { name: "Григорьева Светлана Валериевна", position: "Руководитель Департамента социальных проектов", number: "77-00060 АА-00253", status: "former" },
             { name: "Чертовиков Владислав Владиславович", position: "Руководитель службы протокола", number: "72-00007 ТЮ-00259", status: "active" },
-            { name: "Григорьев Владислав Валерьевич", position: "Руководитель оперативного отдела организации", number: "77-00065 МО-00151", status: "active" },
+            { name: "Григорьев Владислав Валерьевич", position: "Руководитель оперативного отдела организации", number: "77-00065 МО-00151", status: "former" },
             { name: "Кутько Владимир Фёдорович", position: "Руководитель Контрольно Ревизионной Комиссии по Луганской Народной Республике", number: "81-00003 ЛР-00276", status: "active" },
             { name: "Глазунов Роман Борисович", position: "Руководитель спецотдела по контролю за исполнением законодательства сотрудниками органов власти в РФ", number: "77-00010 АА-00242", status: "active" },
             { name: "Вагапова Хадижат Заурбековна", position: "Руководитель р/о организации по Грозненскому р-ну, г. Грозного Чеченской Республики", number: "95-00027 РЧ-00244", status: "active" },
             { name: "Мельник Григорий Сергеевич", position: "Инспектор спецотдела по контролю за исполнением законодательства сотрудниками органов власти в РФ", number: "77-00087 АО-00248", status: "active" },
             { name: "Ходжаева Иман Солтановна", position: "Руководитель департамента по взаимодействию с силовыми ведомствами ФСБ, МВД, прокуратуре по Республике Дагестан", number: "05-00017 РД-00145", status: "active" },
-            { name: "Перель Иван Ильич", position: "Руководитель информационно аналитического отдела организации", number: "77-00069 АО-00164", status: "active" },
+            { name: "Перель Иван Ильич", position: "Руководитель информационно аналитического отдела организации", number: "77-00069 АО-00164", status: "former" },
             { name: "Высоцкий Дмитрий Евгеньевич", position: "Руководитель отдела собственной безопасности по г. Москве", number: "77-00053 АА-00193", status: "active" },
-            { name: "Кузьмин Михаил Васильевич", position: "Начальник управления организации по взаимодействию с Министерством обороны РФ", number: "77-00058 АА-002 95", status: "active" },
-            { name: "Богун Виктор Михайлович", position: "Руководитель Департамента собственной безопасности и противодействию коррупции", number: "22-00002 АА-00 290", status: "active" },
-            { name: "Аникович Владимир Владимирович", position: "Руководитель Департамента специальных проектов", number: "77-00032 АА-00 301", status: "active" },
-            { name: "Шейхаев Нариман Рустемович", position: "Руководитель Департамента по взаимодействию с силовыми ведомствами по Республике Крым", number: "77-00075 АА-00 236", status: "active" },
-            { name: "Солнцева Марина Николаевна", position: "Руководитель Департамента по взаимодействию с силовыми ведомствами", number: "77-00079 АА-00 289", status: "active" },
+            { name: "Кузьмин Михаил Васильевич", position: "Начальник управления организации по взаимодействию с Министерством обороны РФ", number: "77-00058 АА-00295", status: "active" },
+            { name: "Богун Виктор Михайлович", position: "Руководитель Департамента собственной безопасности и противодействию коррупции", number: "22-00002 АА-00290", status: "active" },
+            { name: "Аникович Владимир Владимирович", position: "Руководитель Департамента специальных проектов", number: "77-00032 АА-00301", status: "active" },
+            { name: "Шейхаев Нариман Рустемович", position: "Руководитель Департамента по взаимодействию с силовыми ведомствами по Республике Крым", number: "77-00075 АА-00236", status: "active" },
+            { name: "Солнцева Марина Николаевна", position: "Руководитель Департамента по взаимодействию с силовыми ведомствами", number: "77-00079 АА-00289", status: "active" },
             { name: "Катков Артём Александрович", position: "Инспектор спецотдела по контролю за исполнением законодательства сотрудниками органов власти в РФ", number: "77-00091 АО-00261", status: "active" },
-            { name: "Гуцало Артём Михайлович", position: "Руководитель отдела экологического контроля по г. Воркута Республика Коми", number: "11-00004 ВК-00206", status: "active" },
+            { name: "Гуцало Артём Михайлович", position: "Руководитель отдела экологического контроля по г. Воркута Республика Коми", number: "11-00004 ВК-00206", status: "former" },
             { name: "Абреков Магомед Расулович", position: "Сотрудник оперативного отдела организации по г. Астрахань и Астрах. Обл.", number: "05-00017 РД-00239", status: "active" },
-            { name: "Абреков Багавдин Мусаевич", position: "Начальник оперативного отдела организации по Республике Дагестан", number: "05-00016 РД-00230", status: "active" },
+            { name: "Абреков Багавдин Мусаевич", position: "Начальник оперативного отдела организации по Республике Дагестан", number: "05-00016 РД-00230", status: "former" },
             { name: "Аристов Андрей Петрович", position: "Инспектор департамента по содействию с силовыми ведомствами", number: "77-00066 АО-00258", status: "active" },
             { name: "Пушкина Лидия Александровна", position: "Инспектор департамента по содействию с силовыми ведомствами", number: "77-00068 АО-00257", status: "active" },
-            { name: "Макеенок Александр Андреевич", position: "Сотрудник оперативного отдела организации по Санкт-Петербургу", number: "78-00011 СП-00184", status: "active" },
+            { name: "Макеенок Александр Андреевич", position: "Сотрудник оперативного отдела организации по Санкт-Петербургу", number: "78-00011 СП-00184", status: "former" },
             { name: "Джамалутдинова Заза Магомедовна", position: "Помощник председателя р/о по Республике Дагестан", number: "05-00015 РД-00235", status: "active" },
-            { name: "Хутраев Мубариз Махаммед-Оглы", position: "Помощник председателя р/о по Московской области", number: "50-00008 МО-00222", status: "active" },
-            { name: "Ясуев Абубакар Магомедович", position: "Помощник председателя р/о по Московской области", number: "77-00078 МО-00211", status: "active" },
-            { name: "Мосесов Альберт Владимирович", position: "Помощник руководителя оперативного отдела организации", number: "77-00076 МО-00202", status: "active" },
-            { name: "Кульпесов Эдуард Николаевич", position: "Сотрудник отдела собственной безопасности организации", number: "77-00078 МО-00205", status: "active" },
-            { name: "Дидусь Наталья Владимировна", position: "Помощник заместителя Президента организации по вопросам экономики и финансов", number: "77-00052 АА-00201", status: "active" },
-            { name: "Исаев Ахьяд Аликович", position: "Помощник председателя р/о по Чеченской Республике", number: "95-00016 РЧ00176", status: "active" },
-            { name: "Мадагов Элимхан Алиевич", position: "Помощник председателя р/о по Чеченской Республике", number: "95-00015 РЧ-00171", status: "active" },
-            { name: "Сайпусаев Амар Турпал-Алиевич", position: "Помощник председателя р/о по Чеченской Республике", number: "95-00022 РЧ-00195", status: "active" },
-            { name: "Халидов Махач Камильевич", position: "Помощник председателя р/о по Московской области", number: "50-00007 МО-00215", status: "active" },
+            { name: "Хутраев Мубариз Махаммед-Оглы", position: "Помощник председателя р/о по Московской области", number: "50-00008 МО-00222", status: "former" },
+            { name: "Ясуев Абубакар Магомедович", position: "Помощник председателя р/о по Московской области", number: "77-00078 МО-00211", status: "former" },
+            { name: "Мосесов Альберт Владимирович", position: "Помощник руководителя оперативного отдела организации", number: "77-00076 МО-00202", status: "former" },
+            { name: "Кульпесов Эдуард Николаевич", position: "Сотрудник отдела собственной безопасности организации", number: "77-00078 МО-00205", status: "former" },
+            { name: "Дидусь Наталья Владимировна", position: "Помощник заместителя Президента организации по вопросам экономики и финансов", number: "77-00052 АА-00201", status: "former" },
+            { name: "Исаев Ахьяд Аликович", position: "Помощник председателя р/о по Чеченской Республике", number: "95-00016 РЧ-00176", status: "former" },
+            { name: "Мадагов Элимхан Алиевич", position: "Помощник председателя р/о по Чеченской Республике", number: "95-00015 РЧ-00171", status: "former" },
+            { name: "Сайпусаев Амар Турпал-Алиевич", position: "Помощник председателя р/о по Чеченской Республике", number: "95-00022 РЧ-00195", status: "former" },
+            { name: "Халидов Махач Камильевич", position: "Помощник председателя р/о по Московской области", number: "50-00007 МО-00215", status: "former" },
+            // Новые сотрудники (жёлтые в документе)
             { name: "Зареи Али", position: "Советник Президента организации по вопросам международных отношений", number: "77-00099 АА-00297", status: "active" },
             { name: "Нагаев Руслан Ибрагимович", position: "Советник Президента организации по вопросам взаимодействия с силовыми ведомствами", number: "77-00097 АА-00294", status: "active" },
             { name: "Важенин Павел Борисович", position: "Ведущий специалист по вопросам информационной безопасности и айти технологиям", number: "72-00004 ТО-00304", status: "active" },
@@ -627,7 +387,6 @@
             { name: "Исаев Хизир Резванович", position: "Помощник председателя р/о организации по Московской области", number: "50-00010 МО-00292", status: "active" }
         ];
 
-        // Иерархия должностей для сортировки
         const positionHierarchy = [
             "Президент организации",
             "Первый Вице-президент организации",
@@ -652,9 +411,7 @@
 
         function getPositionPriority(position) {
             for (let i = 0; i < positionHierarchy.length; i++) {
-                if (position.includes(positionHierarchy[i])) {
-                    return i;
-                }
+                if (position.includes(positionHierarchy[i])) return i;
             }
             return positionHierarchy.length;
         }
@@ -669,40 +426,30 @@
                 'Республике Коми', 'г. Астрахань', 'Министерством обороны РФ', 'силовыми ведомствами'
             ];
             for (const reg of regions) {
-                if (position.includes(reg)) {
-                    return reg;
-                }
+                if (position.includes(reg)) return reg;
             }
             return 'Центральный аппарат';
         }
 
-        // Функция для разделения номера на личный и удостоверение
         function parseNumbers(raw) {
             if (raw === "Номер не присвоен") {
                 return { personal: "Номер не присвоен", id: null };
             }
-
             const parts = raw.trim().split(/\s+/);
             let personal = null;
             let id = null;
-
             const personalPattern = /^\d{2}-\d{5}$/;
             const idPattern = /^[A-ZА-Я]{2}-\d{5}$/;
 
             if (parts.length === 1) {
                 const part = parts[0];
-                if (personalPattern.test(part)) {
-                    personal = part;
-                } else if (idPattern.test(part)) {
-                    id = part.replace('-', ' ');
-                } else {
-                    personal = part;
-                }
+                if (personalPattern.test(part)) personal = part;
+                else if (idPattern.test(part)) id = part.replace('-', ' ');
+                else personal = part;
             } else if (parts.length >= 2) {
                 personal = parts[0];
-                let idPart = parts[1];
-                if (idPattern.test(idPart)) {
-                    id = idPart.replace('-', ' ');
+                if (idPattern.test(parts[1])) {
+                    id = parts[1].replace('-', ' ');
                 } else {
                     for (let i = 1; i < parts.length; i++) {
                         if (idPattern.test(parts[i])) {
@@ -712,11 +459,7 @@
                     }
                 }
             }
-
-            return {
-                personal: personal || "Номер не определён",
-                id: id
-            };
+            return { personal: personal || "Номер не определён", id: id };
         }
 
         function renderStaff(sortBy = 'position') {
@@ -728,9 +471,7 @@
                 sortedData.sort((a, b) => {
                     const priorityA = getPositionPriority(a.position);
                     const priorityB = getPositionPriority(b.position);
-                    if (priorityA !== priorityB) {
-                        return priorityA - priorityB;
-                    }
+                    if (priorityA !== priorityB) return priorityA - priorityB;
                     return a.name.localeCompare(b.name, 'ru');
                 });
             }
@@ -748,14 +489,14 @@
                 card.dataset.initial = initial;
                 card.dataset.region = region;
 
-                // Логика статусов (бывшие / погибшие)
-                let statusText = '';
+                // Статусные подписи
+                let statusHtml = '';
                 if (s.status === 'former') {
-                    statusText = '<br><strong style="color: #888; font-style: italic;">На данный момент не является сотрудником организации</strong>';
                     card.classList.add('former');
+                    statusHtml = '<p class="staff-status-former">На данный момент не являются сотрудниками организации</p>';
                 } else if (s.status === 'deceased') {
-                    statusText = '<br><strong style="color: #d52b1e;">Погибший сотрудник</strong>';
                     card.classList.add('deceased');
+                    statusHtml = '<p class="staff-status-deceased">Погибший сотрудник</p>';
                 }
 
                 let lines = [];
@@ -764,11 +505,8 @@
                 } else {
                     lines.push(`Личный номер: ${personal}`);
                 }
-                if (id) {
-                    lines.push(`Номер удостоверения: ${id}`);
-                }
+                if (id) lines.push(`Номер удостоверения: ${id}`);
 
-                // Логика для кнопки "Подробнее"
                 let linkHref = "#";
                 if (s.name === "Дегтярёв Вячеслав Николаевич") {
                     linkHref = "дегтярев.html";
@@ -781,7 +519,8 @@
                     <div class="staff-info">
                         <h3>${s.name}</h3>
                         <p class="staff-position">${s.position}</p>
-                        <p class="staff-description">${lines.join('<br>')}${statusText}</p>
+                        <p class="staff-description">${lines.join('<br>')}</p>
+                        ${statusHtml}
                         <a href="${linkHref}" class="staff-btn">Подробнее</a>
                     </div>
                 `;
@@ -791,10 +530,9 @@
             applyFilters();
         }
 
-        // Получаем уникальные значения для фильтров динамически из оставшихся данных
-        const positions = [...new Set(staffData.map(s => s.position))].sort();
-        const initials = [...new Set(staffData.map(s => s.name.charAt(0)))].sort();
-        const regions = [...new Set(staffData.map(s => extractRegion(s.position)))].sort();
+        const positions = [...new Set(staffData.map(s => s.position))].sort((a, b) => a.localeCompare(b, 'ru'));
+        const initials = [...new Set(staffData.map(s => s.name.charAt(0)))].sort((a, b) => a.localeCompare(b, 'ru'));
+        const regions = [...new Set(staffData.map(s => extractRegion(s.position)))].sort((a, b) => a.localeCompare(b, 'ru'));
 
         function populateFilters() {
             const posSelect = document.getElementById('positionFilter');
