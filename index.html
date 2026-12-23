@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Комиссия по противодействию коррупции — межрегиональная общественная организация, занимающаяся борьбой с коррупцией и общественным контролем.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Комиссия по противодействию коррупции — межрегиональная общественная организация, занимающаяся борьбой с коррупцией и общественным контролем." name="description"/>
 <title>Комиссия по противодействию коррупции</title>
-<link rel="icon" type="image/png" href="logo-kpk-копия.png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link href="logo-kpk-копия.png" rel="icon" type="image/png"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;family=PT+Serif:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <style>
 * {
 margin: 0;
@@ -1108,10 +1109,518 @@ font-size: 16px;
 padding: 25px;
 }
 }
+
+
+/* =========================================================
+   PREMIUM INSTITUTIONAL REDESIGN
+   Только визуальные стили. HTML-структура, ссылки, ID,
+   обработчики событий и JavaScript оставлены без изменений.
+   ========================================================= */
+:root {
+  --navy: #082b63;
+  --navy-deep: #061d43;
+  --blue: #123f83;
+  --blue-soft: #eaf0f8;
+  --gold: #c5a36a;
+  --gold-light: #dfc99e;
+  --ink: #17243a;
+  --muted: #647187;
+  --paper: #f5f6f8;
+  --white: #fff;
+  --line: rgba(15, 42, 79, .13);
+  --shadow: 0 18px 48px rgba(9, 31, 65, .09);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body {
+  font-family: 'Roboto', Arial, sans-serif !important;
+  color: var(--ink) !important;
+  background: var(--paper) !important;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.container { max-width: 1280px; padding-left: 32px; padding-right: 32px; }
+
+/* Шапка и навигация */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  padding: 14px 0 0 !important;
+  background: rgba(6, 29, 67, .97) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(3, 18, 43, .18) !important;
+  border-bottom: 1px solid rgba(223, 201, 158, .28);
+}
+.header-top { min-height: 82px; gap: 24px; }
+.logo { gap: 18px; }
+.logo-img {
+  width: 76px !important; height: 76px !important;
+  border-radius: 0 !important; padding: 3px !important;
+  box-shadow: none !important;
+}
+.logo-img img { object-fit: contain; }
+.logo-title {
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem) !important;
+  letter-spacing: .01em;
+  line-height: 1.25;
+}
+.logo-subtitle {
+  color: rgba(255,255,255,.72);
+  font-size: .78rem !important;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.header-nav {
+  justify-content: flex-start !important;
+  gap: clamp(12px, 2vw, 30px) !important;
+  margin: 8px 0 0 !important;
+  padding: 13px 0 15px;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+.header-nav a {
+  font-size: .84rem !important;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.86) !important;
+  padding: 8px 0 !important;
+}
+.header-nav a:after { background: var(--gold-light) !important; height: 2px !important; }
+.header-nav a:hover { color: #fff !important; }
+.datetime {
+  position: absolute;
+  right: 32px;
+  top: 22px;
+  margin: 0 !important;
+  color: rgba(255,255,255,.55) !important;
+  font-size: .72rem !important;
+  letter-spacing: .035em;
+}
+.menu-toggle { color: #fff !important; }
+.accessibility-toggle {
+  top: auto !important; bottom: 24px !important; right: 24px !important;
+  background: var(--gold) !important; color: var(--navy-deep) !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+  border-radius: 3px !important; padding: 11px 16px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2) !important;
+  font-family: 'Roboto', sans-serif;
+  z-index: 1100;
+}
+.accessibility-toggle:hover { background: var(--gold-light) !important; transform: translateY(-2px); }
+
+/* Первый экран */
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  text-align: left !important;
+  padding: 105px 0 100px !important;
+  background-position: center 42% !important;
+  position: relative;
+  isolation: isolate;
+}
+.hero:before {
+  background:
+    linear-gradient(90deg, rgba(4,20,47,.94) 0%, rgba(5,31,69,.82) 48%, rgba(5,31,69,.35) 100%),
+    linear-gradient(0deg, rgba(4,20,47,.35), rgba(4,20,47,.12)) !important;
+}
+.hero-content { max-width: 1280px !important; width: 100%; margin: 0 auto !important; }
+.hero h1 {
+  max-width: 780px;
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4.65rem) !important;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-align: left;
+  text-shadow: none !important;
+  margin-bottom: 24px !important;
+}
+.hero-subtitle {
+  max-width: 620px;
+  color: rgba(255,255,255,.82);
+  font-size: clamp(1rem, 1.6vw, 1.25rem) !important;
+  letter-spacing: .025em;
+  line-height: 1.65;
+  margin-bottom: 30px !important;
+}
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  max-width: 760px !important;
+  margin: 30px 0 0 !important;
+  padding: 18px 22px !important;
+  border: 1px solid rgba(223,201,158,.38);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px !important;
+  background: rgba(5,25,57,.48) !important;
+  backdrop-filter: blur(10px);
+}
+.contact-item {
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  color: rgba(255,255,255,.9);
+  font-size: .88rem !important;
+}
+.contact-item i { color: var(--gold-light) !important; }
+.contact-item a { color: var(--gold-light) !important; }
+
+/* Общая система секций */
+.section { padding: 88px 0 !important; scroll-margin-top: 125px; }
+.section-light { background: #fff !important; }
+.section-dark { background: #f1f3f6 !important; }
+.section-title { margin-bottom: 48px !important; }
+.section-title h2 {
+  color: var(--navy-deep) !important;
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 3rem) !important;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 0 !important;
+}
+.section-title h2:after {
+  width: 54px !important; height: 3px !important;
+  bottom: -19px !important; border-radius: 0 !important;
+  background: var(--gold) !important;
+}
+.section-content {
+  max-width: 900px;
+  color: #526075;
+  font-size: 1.05rem !important;
+  line-height: 1.9 !important;
+}
+.section-content p { margin-bottom: 18px; }
+.section-content p:first-child { color: var(--navy); }
+.doc-btn, .bio-btn, .contact-btn {
+  border-radius: 2px !important;
+  background: var(--navy) !important;
+  color: #fff !important;
+  padding: 14px 24px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--navy);
+  font-size: .9rem !important;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.doc-btn:hover, .bio-btn:hover, .contact-btn:hover {
+  background: var(--gold) !important; color: var(--navy-deep) !important;
+  border-color: var(--gold) !important; transform: translateY(-2px);
+}
+
+/* Статистика */
+.stats {
+  padding: 58px 0 !important;
+  background: linear-gradient(115deg, #061d43, #0d3976) !important;
+  position: relative;
+  overflow: hidden;
+}
+.stats:before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent 49.9%, rgba(255,255,255,.045) 50%, transparent 50.1%);
+}
+.stats-grid { position: relative; gap: 0 !important; }
+.stat-item {
+  padding: 22px 18px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  border-right: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: none !important;
+}
+.stat-item:last-child { border-right: 0; }
+.stat-number {
+  color: var(--gold-light) !important;
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.25rem) !important;
+  line-height: 1.1;
+}
+.stat-text { color: rgba(255,255,255,.82); font-size: .9rem !important; }
+
+/* Руководство */
+.president, .advisor { gap: 42px !important; align-items: stretch !important; }
+.president-photo, .advisor-photo {
+  flex: 0 0 320px !important;
+  min-height: 410px !important;
+  border-radius: 2px !important;
+  box-shadow: 16px 16px 0 rgba(197,163,106,.22) !important;
+}
+.president-photo:before, .advisor-photo:before { display: none; }
+.president-info, .advisor-info {
+  background: #fff !important;
+  border-radius: 2px !important;
+  padding: clamp(24px, 4vw, 48px) !important;
+  box-shadow: var(--shadow) !important;
+}
+.president-quote {
+  color: #34445c !important;
+  font-family: 'PT Serif', Georgia, serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem) !important;
+  text-align: left !important;
+  padding: 0 !important;
+}
+.president-name, .advisor-name { color: var(--navy) !important; }
+.advisor-section { border-top: 1px solid var(--line) !important; margin-top: 64px !important; padding-top: 64px !important; }
+.advisor-position { color: var(--gold) !important; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem !important; }
+.advisor-name { font-family: 'PT Serif', Georgia, serif; font-size: 1.65rem !important; }
+
+/* Карта, документы, партнёры */
+#map-container {
+  border-radius: 2px !important;
+  box-shadow: var(--shadow) !important;
+  border: 1px solid var(--line);
+}
+.map-marker { background: var(--gold) !important; box-shadow: 0 2px 12px rgba(0,0,0,.35) !important; }
+.map-marker:hover { background: #a77f3e !important; }
+.marker-tooltip { border-radius: 2px !important; }
+.partners-section {
+  background: #fff !important; border-radius: 2px !important;
+  box-shadow: var(--shadow) !important; padding: 30px !important;
+}
+.nav-menu { gap: 9px !important; }
+.nav-item { background: var(--navy) !important; border-radius: 2px !important; padding: 10px 14px !important; }
+.nav-item:hover { background: var(--gold) !important; }
+.nav-item a { font-size: .78rem !important; letter-spacing: .02em; }
+.partner-card {
+  border: 1px solid var(--line);
+  border-radius: 2px !important;
+  box-shadow: 0 8px 24px rgba(9,31,65,.055) !important;
+}
+.partner-card:hover { transform: translateY(-4px); box-shadow: var(--shadow) !important; }
+.partner-img { background: #f7f8fa !important; height: 150px !important; }
+.partner-info h3 { color: var(--navy) !important; font-family: 'Roboto', sans-serif; font-size: .86rem !important; }
+.contact-section {
+  border-radius: 2px !important;
+  margin: 55px 0 0 !important;
+  padding: 58px 30px !important;
+  background: linear-gradient(115deg, #061d43, #123f83) !important;
+  border-top: 3px solid var(--gold);
+}
+.contact-section h2 { font-family: 'PT Serif', Georgia, serif; font-size: 2.2rem; }
+.contact-section p { color: rgba(255,255,255,.8); }
+
+/* Подвал */
+footer {
+  background: #06172f !important;
+  border-top: 1px solid rgba(223,201,158,.35);
+  padding: 64px 0 28px !important;
+}
+.footer-grid { gap: 48px !important; }
+.footer-col h3 {
+  color: #fff !important; font-family: 'PT Serif', Georgia, serif;
+  font-size: 1.12rem !important; padding-bottom: 14px;
+  border-bottom: 1px solid rgba(223,201,158,.35);
+}
+.footer-links a { color: rgba(255,255,255,.68) !important; font-size: .9rem; }
+.footer-links a:hover { color: var(--gold-light) !important; }
+.contact-info li { color: rgba(255,255,255,.75); font-size: .9rem; }
+.contact-info i { color: var(--gold) !important; }
+.copyright { border-color: rgba(255,255,255,.13) !important; color: rgba(255,255,255,.48) !important; }
+
+/* Окна и интерактивные элементы — внешний вид без изменения логики */
+.modal-sfo-content, .modal-document-content {
+  border-radius: 2px !important; border-top: 4px solid var(--gold);
+  box-shadow: 0 25px 80px rgba(0,0,0,.35) !important;
+}
+.modal-content img, .modal-content embed { border-radius: 2px !important; }
+.modal-sfo h2, .modal-document-content h2, .modal-document-content h3 { color: var(--navy) !important; }
+.sfo-doc-item { border-radius: 2px !important; border-left-color: var(--gold) !important; }
+.sfo-doc-item a { color: var(--navy) !important; }
+.back-to-top {
+  background: var(--gold) !important; color: var(--navy-deep) !important;
+  border-radius: 2px !important; box-shadow: 0 8px 22px rgba(0,0,0,.18) !important;
+}
+
+/* Плавность и доступность */
+a, button, .partner-card, .nav-item, .doc-btn { transition: color .22s ease, background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
+:focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .datetime { position: static; text-align: left !important; padding: 5px 0 10px; }
+  .header-nav { gap: 15px !important; }
+  .hero { min-height: 520px; }
+  .president-photo, .advisor-photo { flex-basis: 260px !important; }
+}
+@media (max-width: 768px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  header { padding-top: 10px !important; }
+  .header-top { min-height: 70px; }
+  .logo-img { width: 58px !important; height: 58px !important; }
+  .logo-title { font-size: 1rem !important; max-width: 240px; }
+  .logo-subtitle { font-size: .65rem !important; }
+  .menu-toggle { display: block !important; }
+  .header-nav { display: none !important; }
+  .header-nav.active {
+    display: flex !important; flex-direction: column !important;
+    align-items: flex-start !important; padding: 15px 0 20px;
+  }
+  .header-nav a { font-size: .85rem !important; }
+  .datetime { font-size: .68rem !important; }
+  .hero { min-height: 540px; padding: 76px 0 !important; }
+  .hero h1 { font-size: clamp(2.15rem, 9vw, 3.1rem) !important; }
+  .contacts { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 16px !important; }
+  .section { padding: 62px 0 !important; }
+  .section-title { margin-bottom: 40px !important; }
+  .stats { padding: 35px 0 !important; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .stat-item { border-bottom: 1px solid rgba(255,255,255,.18); }
+  .stat-item:nth-child(2) { border-right: 0; }
+  .stat-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .president, .advisor { flex-direction: column !important; gap: 28px !important; }
+  .president-photo, .advisor-photo { width: calc(100% - 16px); min-height: 380px !important; flex: auto !important; }
+  .president-info, .advisor-info { min-width: 0 !important; }
+  .partners-section { padding: 18px !important; }
+  .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .partner-img { height: 120px !important; }
+  .partner-info { padding: 12px 9px !important; }
+  .partner-info h3 { font-size: .75rem !important; }
+  .nav-menu { justify-content: flex-start !important; }
+  .contact-section { padding: 42px 20px !important; }
+  .accessibility-toggle { bottom: 14px !important; right: 14px !important; padding: 9px 12px !important; font-size: 11px !important; }
+}
+@media (max-width: 420px) {
+  .partners-grid { grid-template-columns: 1fr !important; }
+  .logo { gap: 10px; }
+  .logo-title { max-width: 205px; font-size: .9rem !important; }
+  .hero { min-height: 570px; }
+  .hero h1 { font-size: 2.05rem !important; }
+  .stats-grid { grid-template-columns: 1fr 1fr !important; }
+}
+/* Контрастный режим остаётся доступен и визуально адаптирован */
+body.low-vision { background: #000 !important; color: #fff !important; }
+body.low-vision header, body.low-vision footer, body.low-vision .stats,
+body.low-vision .contact-section { background: #000 !important; }
+body.low-vision .section-light, body.low-vision .section-dark,
+body.low-vision .president-info, body.low-vision .advisor-info,
+body.low-vision .partners-section, body.low-vision .partner-card {
+  background: #111 !important; color: #fff !important;
+}
+body.low-vision .section-title h2, body.low-vision .section-content,
+body.low-vision .president-quote, body.low-vision .president-name,
+body.low-vision .advisor-name, body.low-vision .advisor-position,
+body.low-vision .partner-info h3 { color: #fff !important; }
+body.low-vision .doc-btn, body.low-vision .bio-btn, body.low-vision .contact-btn,
+body.low-vision .nav-item, body.low-vision .accessibility-toggle {
+  background: #ffcc66 !important; color: #000 !important;
+}
+
+
+/* ===== Institutional refinement / accessibility pass ===== */
+:root{--navy-deep:#071a35;--navy:#0b2b55;--navy-mid:#123d70;--gold:#b9975b;--gold-light:#e4d1aa;--paper:#f5f7fa;--ink:#17263a;--muted:#66758a;--line:#dce3eb;--shadow:0 18px 48px rgba(8,29,58,.10)}
+html{scroll-behavior:smooth;scroll-padding-top:110px;max-width:100%;overflow-x:clip}
+body{max-width:100%;overflow-x:clip;color:var(--ink);background:#fff}
+img{max-width:100%;height:auto}
+button,a{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #d5ad68!important;outline-offset:3px!important}
+header{background:rgba(7,26,53,.97)!important;border-bottom:1px solid rgba(228,209,170,.35)!important}
+.header-nav a{letter-spacing:.025em}
+.hero{min-height:clamp(570px,72vh,760px)!important;padding:clamp(76px,10vw,130px) 0!important;text-align:left!important;background-color:#071a35!important;background-image:linear-gradient(90deg,rgba(5,20,43,.96) 0%,rgba(5,20,43,.83) 48%,rgba(5,20,43,.38) 100%),url('https://cdn.culture.ru/images/dbaf51d3-1bdf-52f0-a516-7834d841b119')!important;background-position:center!important;background-size:cover!important}
+.hero-content{max-width:1200px!important;margin:0 auto!important}
+.hero-title{max-width:850px;margin:0 0 22px!important;font-family:'PT Serif',Georgia,serif!important;font-size:clamp(2.5rem,5.4vw,5rem)!important;line-height:1.08!important;letter-spacing:-.025em;text-wrap:balance;color:#fff!important}
+.hero-subtitle{color:var(--gold-light)!important;font-size:clamp(1rem,1.8vw,1.3rem)!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.hero-description{max-width:760px;margin:28px 0 0!important;color:rgba(255,255,255,.86)!important;font-size:clamp(1rem,1.55vw,1.2rem)!important;line-height:1.8!important}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;text-decoration:none!important;font-weight:700;letter-spacing:.02em;border:1px solid var(--gold);transition:transform .2s ease,background .2s ease,color .2s ease;}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--gold);color:var(--navy-deep)!important}
+.btn-primary:hover{background:#d1b27b}
+.btn-outline{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.65)}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+.section{padding:clamp(58px,7vw,92px) 0!important}
+.section-light{background:#f5f7fa!important}
+.section-dark{background:#eef2f6!important;color:var(--ink)!important}
+.section-title h2{font-family:'PT Serif',Georgia,serif!important;color:var(--navy)!important;font-size:clamp(2rem,3.3vw,2.8rem)!important;letter-spacing:-.015em}
+.section-title:after{background:var(--gold)!important}
+.section-content{color:#39495e!important}
+.stats{padding:34px 0!important;background:linear-gradient(110deg,#081d3b,#123d70)!important}
+.stats-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;max-width:1180px!important}
+.stat-item{min-width:0;padding:26px 18px!important;border-right:1px solid rgba(255,255,255,.18)!important;text-align:center}
+.stat-item:last-child{border:0!important}
+.stat-number{font-family:'PT Serif',Georgia,serif!important;font-size:clamp(1.25rem,2.1vw,2rem)!important;color:var(--gold-light)!important;line-height:1.25!important;overflow-wrap:anywhere}
+.stat-text{max-width:230px;margin:8px auto 0;color:rgba(255,255,255,.8)!important;font-size:.88rem!important;line-height:1.5}
+.directions-section{background:#fff!important}
+.section-lead{max-width:760px;margin:-20px auto 36px;text-align:center;color:var(--muted);line-height:1.7}
+.directions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.direction-card{display:flex;flex-direction:column;align-items:flex-start;min-height:270px;padding:28px 24px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 12px 32px rgba(8,29,58,.055);transition:transform .2s ease,box-shadow .2s ease}
+.direction-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.direction-icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;background:#edf2f8;color:var(--navy);font-size:1.25rem}
+.direction-card h3{margin:0 0 12px;color:var(--navy);font-family:'PT Serif',Georgia,serif;font-size:1.22rem;line-height:1.3}
+.direction-card p{margin:0 0 22px;color:var(--muted);font-size:.94rem;line-height:1.65}
+.direction-link{margin-top:auto;color:#174b82;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(185,151,91,.65);padding-bottom:4px}
+.direction-link:hover{color:#9a7337}
+.news-empty{max-width:760px;margin:0 auto;padding:42px 32px;text-align:center;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.news-empty-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;background:#edf2f8;color:var(--gold);font-size:1.45rem}
+.news-empty h3{margin:0 0 10px;color:var(--navy);font:700 1.3rem 'PT Serif',Georgia,serif}
+.news-empty p{margin:0;color:var(--muted);line-height:1.7}
+.partners-section{background:#fff!important;padding:clamp(20px,3vw,34px)!important}
+.partners-disclaimer{margin:0 0 22px;padding:14px 18px;border-left:3px solid var(--gold);background:#f5f7fa;color:#5a687b;font-size:.9rem;line-height:1.6}
+.nav-menu{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:0 0 30px!important}
+.nav-item{display:flex!important;min-width:0;min-height:58px!important;padding:0!important;background:#f4f6f9!important;border:1px solid #e0e6ed;border-radius:2px!important;transition:border-color .2s,background .2s}
+.nav-item:hover{background:#edf2f8!important;border-color:#c5d1df}
+.nav-item a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%;min-height:58px;padding:12px 16px!important;color:var(--navy)!important;font-size:.92rem!important;font-weight:700;line-height:1.35;text-decoration:none!important}
+.nav-item a i{flex:0 0 20px;width:20px;text-align:center;color:#a9844c!important;font-size:1.05rem}
+.partners-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+.partner-card{min-width:0;min-height:210px;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 10px 28px rgba(8,29,58,.06)!important;text-decoration:none!important}
+.partner-img{display:flex;align-items:center;justify-content:center;min-height:130px;padding:20px;background:#fff!important}
+.partner-img img{max-width:100%;max-height:100px;object-fit:contain}
+.partner-info{display:flex;align-items:center;justify-content:center;min-height:74px;padding:14px 16px;background:#f7f9fb!important;color:var(--navy)!important;text-align:center}
+.partner-info h3{margin:0;color:var(--navy)!important;font-size:.86rem!important;line-height:1.45;letter-spacing:.015em}
+.contact-section{margin-top:42px!important;padding:clamp(26px,4vw,46px)!important;background:linear-gradient(115deg,#081d3b,#123d70)!important;border:1px solid rgba(185,151,91,.35)}
+.contact-content h2{color:#fff!important;font-family:'PT Serif',Georgia,serif!important}
+.contact-content>p{color:rgba(255,255,255,.78)!important}
+.contact-details{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:28px 0}
+.contact-detail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:16px 10px;color:#fff!important;text-decoration:none!important;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-align:center;overflow-wrap:anywhere}
+.contact-detail>i{color:var(--gold-light);font-size:1.1rem}
+.contact-detail-label{font-size:.76rem;color:rgba(255,255,255,.66)}
+.contact-detail strong{font-size:.87rem;line-height:1.4}
+.contact-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;background:var(--gold)!important;color:var(--navy-deep)!important;border-radius:0!important;font-weight:700;text-decoration:none!important}
+.president-info,.advisor-info{border-top:3px solid var(--gold)!important}
+.president-name,.advisor-name{color:var(--navy)!important}
+footer{background:#071a35!important;color:#fff!important;border-top:3px solid var(--gold)}
+.footer-col h3{color:var(--gold-light)!important;font-family:'PT Serif',Georgia,serif}
+.footer-links a,.contact-info a{color:rgba(255,255,255,.78)!important}
+.footer-links a:hover,.contact-info a:hover{color:var(--gold-light)!important}
+.copyright{border-top:1px solid rgba(255,255,255,.16)!important;color:rgba(255,255,255,.58)!important}
+.modal,.modal-sfo{z-index:11000!important;backdrop-filter:blur(5px)}
+.modal-content,.modal-sfo-content,.modal-document-content{max-height:calc(100vh - 40px);overflow:auto}
+.modal-close-button{position:absolute;top:10px;right:14px;display:grid;place-items:center;width:42px;height:42px;border:0;background:#edf2f8;color:var(--navy);font-size:1.8rem;cursor:pointer}
+.map-marker{appearance:none;padding:0;display:grid;place-items:center}
+.back-to-top{z-index:1000}
+@media(max-width:1000px){.directions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.contact-details{grid-template-columns:repeat(3,minmax(0,1fr))}.nav-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){
+ .hero{min-height:560px!important;padding:72px 0!important;background-image:linear-gradient(90deg,rgba(5,20,43,.94),rgba(5,20,43,.74)),url('https://cdn.culture.ru/images/dbaf51d3-1bdf-52f0-a516-7834d841b119')!important}
+ .hero-title{font-size:clamp(2.15rem,9vw,3.2rem)!important}
+ .hero-actions{display:grid;grid-template-columns:1fr;max-width:360px}
+ .btn{width:100%}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .stat-item{border-right:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;padding:20px 10px!important}
+ .stat-item:nth-last-child(-n+2){border-bottom:0!important}
+ .directions-grid{grid-template-columns:1fr}
+ .direction-card{min-height:0}
+ .nav-menu{grid-template-columns:1fr!important}
+ .partners-grid{grid-template-columns:1fr!important}
+ .contact-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-detail:last-child{grid-column:1/-1}
+ .partners-section{padding:16px!important}
+}
+@media(max-width:420px){.contact-details{grid-template-columns:1fr}.contact-detail:last-child{grid-column:auto}.hero-subtitle{letter-spacing:.07em!important}.stat-number{font-size:1.12rem!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Dialog overlays share the same accessibility and stacking rules. */
+.modal-document{z-index:11000!important;backdrop-filter:blur(5px)}
+.modal-document-content{max-height:calc(100vh - 40px);overflow:auto}
+
+.documents-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.document-card{display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:24px;background:#fff;border:1px solid rgba(185,151,91,.38);box-shadow:0 12px 30px rgba(0,0,0,.12);color:#1b2b42}
+.document-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:16px;background:#f0f3f7;color:#b9975b;font-size:1.15rem}
+.document-card h3{margin:0 0 10px;color:#0b2b55;font:700 1.15rem 'PT Serif',Georgia,serif}
+.document-card p{margin:0 0 20px;color:#657287;line-height:1.6;font-size:.92rem}
+.document-link{display:inline-flex;align-items:center;margin-top:auto;padding:10px 0;border:0;border-bottom:1px solid #b9975b;background:transparent;color:#174b82;font-weight:700;font-size:.9rem;font-family:inherit;text-decoration:none;cursor:pointer}
+.document-link:hover{color:#9a7337}
+@media(max-width:900px){.documents-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.documents-grid{grid-template-columns:1fr}.document-card{min-height:0}}
 </style>
 </head>
 <body>
-<button class="accessibility-toggle" id="accessibilityToggle">
+<button aria-pressed="false" class="accessibility-toggle" id="accessibilityToggle" type="button">
 <i class="fas fa-low-vision"></i>
 <span>Версия для слабовидящих</span>
 </button>
@@ -1120,18 +1629,18 @@ padding: 25px;
 <div class="header-top">
 <div class="logo">
 <div class="logo-img">
-<img src="logo-kpk-копия.png" alt="Логотип Комиссии по противодействию коррупции">
+<img alt="Логотип Комиссии по противодействию коррупции" src="logo-kpk-копия.png"/>
 </div>
 <div class="logo-text">
 <div class="logo-title">Комиссия по противодействию коррупции</div>
 <div class="logo-subtitle">Межрегиональная общественная организация</div>
 </div>
 </div>
-<button class="menu-toggle" id="menuToggle">
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" id="menuToggle" type="button">
 <i class="fas fa-bars"></i>
 </button>
 </div>
-<ul class="header-nav" id="mainNav">
+<ul aria-label="Основная навигация" class="header-nav" id="mainNav">
 <li><a href="#about">О комиссии</a></li>
 <li><a href="#regions">Регионы</a></li>
 <li><a href="#documents">Документы</a></li>
@@ -1143,34 +1652,12 @@ padding: 25px;
 </header>
 <section class="hero">
 <div class="container hero-content">
-<h1>Комиссия по противодействию коррупции</h1>
+<h1 class="hero-title">Комиссия по противодействию коррупции</h1><p class="hero-description">Содействие развитию института общественного контроля за соблюдением законодательства по противодействию коррупции.</p>
 <div class="hero-subtitle">Межрегиональная общественная организация</div>
-<div class="contacts">
-<div class="contact-item">
-<i class="fas fa-phone"></i>
-<span>+7(499) 391-33-34</span>
-</div>
-<div class="contact-item">
-<i class="fas fa-mobile-alt"></i>
-<span>+7(926) 384-44-18</span>
-</div>
-<div class="contact-item">
-<i class="fas fa-envelope"></i>
-<span>korrup-net@mail.ru</span>
-</div>
-<div class="contact-item">
-<i class="fas fa-globe"></i>
-<span>www.korrup-net.ru</span>
-</div>
-<div class="contact-item">
-<i class="fab fa-telegram"></i>
-<a href="https://t.me/korrupnet" target="_blank" style="color: #B0E0E6; text-decoration: none;">@korrupnet</a>
-</div>
-</div>
-</div>
+<div class="hero-actions"><a class="btn btn-primary" href="#about">О комиссии</a><a class="btn btn-outline" href="#directions">Направления деятельности</a></div></div>
 </section>
 <main>
-<section id="about" class="section section-light">
+<section class="section section-light" id="about">
 <div class="container">
 <div class="section-title">
 <h2>О комиссии</h2>
@@ -1180,27 +1667,10 @@ padding: 25px;
 <p>МОО «КПК» была создана в соответствии с законом об общественных объединениях и зарегистрирована Главным управлением Министерства Юстиции РФ – 26 декабря 2019 года.</p>
 </div>
 </div>
-</section>
-<section class="stats">
+</section><section class="section section-light directions-section" id="directions"><div class="container"><div class="section-title"><h2>Направления деятельности</h2></div><p class="section-lead">Основные направления, отражённые в описании организации и опубликованных на сайте материалах.</p><div class="directions-grid"><article class="direction-card"><div aria-hidden="true" class="direction-icon"><i class="fas fa-scale-balanced"></i></div><h3>Общественный контроль</h3><p>Содействие развитию института общественного контроля за соблюдением законодательства по противодействию коррупции.</p><a class="direction-link" href="#about">Подробнее о комиссии</a></article><article class="direction-card"><div aria-hidden="true" class="direction-icon"><i class="fas fa-file-signature"></i></div><h3>Правовая поддержка</h3><p>Юридические услуги и правовое сопровождение: перечень направлений опубликован на отдельной странице.</p><a class="direction-link" href="legal.html">Юридические услуги</a></article><article class="direction-card"><div aria-hidden="true" class="direction-icon"><i class="fas fa-briefcase"></i></div><h3>Поддержка предпринимательства</h3><p>Материалы о развитии предпринимательства и программа «Новое Поколение» представлены на сайте.</p><a class="direction-link" href="#documents">Открыть программу</a></article><article class="direction-card"><div aria-hidden="true" class="direction-icon"><i class="fas fa-map-location-dot"></i></div><h3>Межрегиональная деятельность</h3><p>На сайте размещена карта регионов и ссылки на региональные материалы.</p><a class="direction-link" href="#regions">Перейти к карте регионов</a></article></div></div></section>
+<section aria-label="Ключевые сведения об организации" class="stats">
 <div class="container">
-<div class="stats-grid">
-<div class="stat-item">
-<div class="stat-number">5+</div>
-<div class="stat-text">лет работы</div>
-</div>
-<div class="stat-item">
-<div class="stat-number">120+</div>
-<div class="stat-text">реализованных проектов</div>
-</div>
-<div class="stat-item">
-<div class="stat-number">250+</div>
-<div class="stat-text">проведенных экспертиз</div>
-</div>
-<div class="stat-item">
-<div class="stat-number">40+</div>
-<div class="stat-text">регионов присутствия</div>
-</div>
-</div>
+<div class="stats-grid"><div class="stat-item"><div class="stat-number">26.12.2019</div><div class="stat-text">Дата регистрации, указанная на сайте</div></div><div class="stat-item"><div class="stat-number">Межрегиональная</div><div class="stat-text">Статус организации</div></div><div class="stat-item"><div class="stat-number">Общественный контроль</div><div class="stat-text">Заявленная цель деятельности</div></div><div class="stat-item"><div class="stat-number">Открытые материалы</div><div class="stat-text">Документы и сведения на сайте</div></div></div>
 </div>
 </section>
 <section class="section section-dark">
@@ -1215,7 +1685,6 @@ padding: 25px;
 </div>
 </div>
 <div class="president-name">Президент организации — Бояркин Антон Валерьевич</div>
-
 <!-- === СЕКЦИЯ СОВЕТНИКА ПРЕЗИДЕНТА === -->
 <div class="advisor-section">
 <div class="advisor">
@@ -1225,16 +1694,15 @@ padding: 25px;
 <div class="advisor-position">Советник Президента организации</div>
 <div class="advisor-name">Дегтярев Вячеслав Николаевич</div>
 </div>
-<button class="bio-btn" onclick="document.getElementById('bioModal').style.display='flex'">
+<button class="bio-btn" onclick="openSiteModal('bioModal', this)" type="button">
 <i class="fas fa-file-alt"></i> Биография
 </button>
 </div>
 </div>
 </div>
-
 </div>
 </section>
-<section id="regions" class="section section-light">
+<section class="section section-light" id="regions">
 <div class="container">
 <div class="section-title">
 <h2>Деятельность по регионам</h2>
@@ -1243,147 +1711,109 @@ padding: 25px;
 <p>Интерактивная карта деятельности Комиссии по противодействию коррупции в различных регионах России.</p>
 </div>
 <div id="map-container">
-<img id="static-map-image" src="Karta.png" alt="Карта регионов России">
-
+<img alt="Карта регионов России" decoding="async" id="static-map-image" loading="lazy" src="Karta.png"/>
 <!-- === ДАГЕСТАН — теперь открывает PDF в модальном окне === -->
-<div class="map-marker" data-region="дагестан" style="top: 75.5%; left: 6%;"
-onclick="document.getElementById('dagestanModal').style.display='flex'">
+<button aria-haspopup="dialog" aria-label="Открыть материалы: Дагестан" class="map-marker" data-region="дагестан" onclick="openSiteModal('dagestanModal', this)" style="top: 75.5%; left: 6%;" type="button">
 <div class="marker-tooltip">Дагестан</div>
-</div>
-
-<div class="map-marker" data-region="краснодар" style="top: 59.5%; left: 3%;"
-onclick="window.location.href='region.html?region=краснодар'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Краснодар" class="map-marker" data-region="краснодар" onclick="window.location.href='region.html?region=краснодар'" style="top: 59.5%; left: 3%;" type="button">
 <div class="marker-tooltip">Краснодар</div>
-</div>
-<div class="map-marker" data-region="калмыкия" style="top: 68%; left: 8%;"
-onclick="document.getElementById('reportsModal').style.display='flex'">
+</button>
+<button aria-haspopup="dialog" aria-label="Открыть материалы: Калмыкия" class="map-marker" data-region="калмыкия" onclick="openSiteModal('reportsModal', this)" style="top: 68%; left: 8%;" type="button">
 <div class="marker-tooltip">Калмыкия</div>
-</div>
-<div class="map-marker" data-region="москва" style="top: 40%; left: 13.5%;"
-onclick="window.location.href='region.html?region=москва'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Москва" class="map-marker" data-region="москва" onclick="window.location.href='region.html?region=москва'" style="top: 40%; left: 13.5%;" type="button">
 <div class="marker-tooltip">Москва</div>
-</div>
-<div class="map-marker" data-region="луганская народная республика" style="top: 53%; left: 7%;"
-onclick="window.location.href='region.html?region=луганская народная республика'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Луганская Народная Республика" class="map-marker" data-region="луганская народная республика" onclick="window.location.href='region.html?region=луганская народная республика'" style="top: 53%; left: 7%;" type="button">
 <div class="marker-tooltip">Луганская Народная Республика</div>
-</div>
-<div class="map-marker" data-region="крым" style="top: 52%; left: 1%;"
-onclick="window.location.href='region.html?region=крым'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Крым" class="map-marker" data-region="крым" onclick="window.location.href='region.html?region=крым'" style="top: 52%; left: 1%;" type="button">
 <div class="marker-tooltip">Крым</div>
-</div>
-<div class="map-marker" data-region="санкт петербург" style="top: 26%; left: 16%;"
-onclick="window.location.href='region.html?region=санкт петербург'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Санкт-Петербург" class="map-marker" data-region="санкт петербург" onclick="window.location.href='region.html?region=санкт петербург'" style="top: 26%; left: 16%;" type="button">
 <div class="marker-tooltip">Санкт-Петербург</div>
-</div>
+</button>
 <!-- Сибирский ФО -->
-<div class="map-marker" data-region="сибирский федеральный округ" style="top: 50%; left: 52%;"
-onclick="document.getElementById('sfoModal').style.display='flex'">
+<button aria-haspopup="dialog" aria-label="Открыть материалы: Сибирский ФО" class="map-marker" data-region="сибирский федеральный округ" onclick="openSiteModal('sfoModal', this)" style="top: 50%; left: 52%;" type="button">
 <div class="marker-tooltip">Сибирский ФО</div>
-</div>
-<div class="map-marker" data-region="ставрополь" style="top: 65%; left: 6%;"
-onclick="window.location.href='region.html?region=ставрополь'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Ставрополь" class="map-marker" data-region="ставрополь" onclick="window.location.href='region.html?region=ставрополь'" style="top: 65%; left: 6%;" type="button">
 <div class="marker-tooltip">Ставрополь</div>
-</div>
-<div class="map-marker" data-region="чечня" style="top: 71%; left: 6%;"
-onclick="window.location.href='region.html?region=чечня'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Чечня" class="map-marker" data-region="чечня" onclick="window.location.href='region.html?region=чечня'" style="top: 71%; left: 6%;" type="button">
 <div class="marker-tooltip">Чечня</div>
-</div>
-<div class="map-marker" data-region="астрахань" style="top: 65%; left: 10%;"
-onclick="window.location.href='region.html?region=астрахань'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Астрахань" class="map-marker" data-region="астрахань" onclick="window.location.href='region.html?region=астрахань'" style="top: 65%; left: 10%;" type="button">
 <div class="marker-tooltip">Астрахань</div>
-</div>
-<div class="map-marker" data-region="екатеринбург" style="top: 55%; left: 28.5%;"
-onclick="window.location.href='region.html?region=екатеринбург'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Екатеринбург" class="map-marker" data-region="екатеринбург" onclick="window.location.href='region.html?region=екатеринбург'" style="top: 55%; left: 28.5%;" type="button">
 <div class="marker-tooltip">Екатеринбург</div>
-</div>
-
+</button>
 <!-- НОВЫЕ ТОЧКИ -->
-<div class="map-marker" data-region="новосибирск" style="top: 75%; left: 40%;"
-onclick="window.location.href='region.html?region=новосибирск'">
+<button aria-haspopup="false" aria-label="Открыть материалы: Новосибирск" class="map-marker" data-region="новосибирск" onclick="window.location.href='region.html?region=новосибирск'" style="top: 75%; left: 40%;" type="button">
 <div class="marker-tooltip">Новосибирск</div>
-</div>
-<div class="map-marker" data-region="омск" style="top: 68%; left: 35%;"
-onclick="window.location.href='region.html?region=омск'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Омск" class="map-marker" data-region="омск" onclick="window.location.href='region.html?region=омск'" style="top: 68%; left: 35%;" type="button">
 <div class="marker-tooltip">Омск</div>
-</div>
-<div class="map-marker" data-region="красноярск" style="top: 60%; left: 52%;"
-onclick="window.location.href='region.html?region=красноярск'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Красноярск" class="map-marker" data-region="красноярск" onclick="window.location.href='region.html?region=красноярск'" style="top: 60%; left: 52%;" type="button">
 <div class="marker-tooltip">Красноярск</div>
-</div>
-<div class="map-marker" data-region="иркутск" style="top: 70%; left: 60%;"
-onclick="window.location.href='region.html?region=иркутск'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Иркутск" class="map-marker" data-region="иркутск" onclick="window.location.href='region.html?region=иркутск'" style="top: 70%; left: 60%;" type="button">
 <div class="marker-tooltip">Иркутск</div>
-</div>
-<div class="map-marker" data-region="владивосток" style="top: 70%; left: 85%;"
-onclick="window.location.href='region.html?region=владивосток'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Владивосток" class="map-marker" data-region="владивосток" onclick="window.location.href='region.html?region=владивосток'" style="top: 70%; left: 85%;" type="button">
 <div class="marker-tooltip">Владивосток</div>
-</div>
-<div class="map-marker" data-region="хабаровск" style="top: 55%; left: 80%;"
-onclick="window.location.href='region.html?region=хабаровск'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Хабаровск" class="map-marker" data-region="хабаровск" onclick="window.location.href='region.html?region=хабаровск'" style="top: 55%; left: 80%;" type="button">
 <div class="marker-tooltip">Хабаровск</div>
-</div>
-<div class="map-marker" data-region="казань" style="top: 45%; left: 25%;"
-onclick="window.location.href='region.html?region=казань'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Казань" class="map-marker" data-region="казань" onclick="window.location.href='region.html?region=казань'" style="top: 45%; left: 25%;" type="button">
 <div class="marker-tooltip">Казань</div>
-</div>
-<div class="map-marker" data-region="нижний новгород" style="top: 45%; left: 17%;"
-onclick="window.location.href='region.html?region=нижний новгород'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Нижний Новгород" class="map-marker" data-region="нижний новгород" onclick="window.location.href='region.html?region=нижний новгород'" style="top: 45%; left: 17%;" type="button">
 <div class="marker-tooltip">Нижний Новгород</div>
-</div>
-<div class="map-marker" data-region="ростов-на-дону" style="top: 62%; left: 5%;"
-onclick="window.location.href='region.html?region=ростов-на-дону'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Ростов-на-Дону" class="map-marker" data-region="ростов-на-дону" onclick="window.location.href='region.html?region=ростов-на-дону'" style="top: 62%; left: 5%;" type="button">
 <div class="marker-tooltip">Ростов-на-Дону</div>
-</div>
-<div class="map-marker" data-region="воронеж" style="top: 50%; left: 10%;"
-onclick="window.location.href='region.html?region=воронеж'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Воронеж" class="map-marker" data-region="воронеж" onclick="window.location.href='region.html?region=воронеж'" style="top: 50%; left: 10%;" type="button">
 <div class="marker-tooltip">Воронеж</div>
-</div>
-<div class="map-marker" data-region="калининград" style="top: 21%; left: 7%;"
-onclick="window.location.href='region.html?region=калининград'">
+</button>
+<button aria-haspopup="false" aria-label="Открыть материалы: Калининград" class="map-marker" data-region="калининград" onclick="window.location.href='region.html?region=калининград'" style="top: 21%; left: 7%;" type="button">
 <div class="marker-tooltip">Калининград</div>
-</div>
-
+</button>
 </div>
 </div>
 </section>
-<section id="documents" class="section section-dark">
+<section class="section section-dark" id="documents">
 <div class="container">
 <div class="section-title">
 <h2>Документы</h2>
 </div>
 <div class="section-content">
-<p>Официальные документы, уставы и программы развития</p>
-<a href="ustav2.html" class="doc-btn">Устав РПРСМБ.pdf</a>
-<a href="legal.html" class="doc-btn">Юридические услуги</a>
-<button class="doc-btn" onclick="document.getElementById('newGenerationModal').style.display='flex'">
-<i class="fas fa-file-alt"></i> Новое Поколение
-</button>
-</div>
-
+<p class="section-lead">Официальные документы, уставы и программы развития</p>
+<div class="documents-grid"><article class="document-card"><div aria-hidden="true" class="document-icon"><i class="fas fa-file-pdf"></i></div><h3>Устав РПРСМБ</h3><p>Устав Российской профсоюзной организации работников среднего и малого бизнеса.</p><a class="document-link" href="ustav2.html">Открыть документ</a></article><article class="document-card"><div aria-hidden="true" class="document-icon"><i class="fas fa-file-contract"></i></div><h3>Устав МОО</h3><p>Устав Межрегиональной общественной организации «Комиссия по противодействию коррупции».</p><a class="document-link" href="ustav.html">Открыть устав</a></article><article class="document-card"><div aria-hidden="true" class="document-icon"><i class="fas fa-certificate"></i></div><h3>Свидетельство о регистрации</h3><p>Сведения о государственной регистрации некоммерческой организации.</p><a class="document-link" href="certificate.html">Посмотреть сведения</a></article><article class="document-card"><div aria-hidden="true" class="document-icon"><i class="fas fa-scale-balanced"></i></div><h3>Юридические услуги</h3><p>Опубликованный на сайте перечень юридических услуг и правовых направлений.</p><a class="document-link" href="legal.html">Перейти к разделу</a></article><article class="document-card"><div aria-hidden="true" class="document-icon"><i class="fas fa-people-group"></i></div><h3>Программа «Новое Поколение»</h3><p>Материал программы, размещённый в исходной версии сайта.</p><button class="document-link" onclick="openSiteModal('newGenerationModal', this)" type="button">Открыть программу</button></article><article class="document-card"><div aria-hidden="true" class="document-icon"><i class="fas fa-clipboard-list"></i></div><h3>Заявление и анкета</h3><p>Форма заявления о вступлении и анкета на сайте организации.</p><a class="document-link" href="application.html">Открыть форму</a></article></div></div>
 </div>
 </section>
-<section id="news" class="section section-light">
+<section class="section section-light" id="news">
 <div class="container">
 <div class="section-title">
 <h2>Новости</h2>
 </div>
-<div class="section-content">
-<p>Последние новости и события комиссии будут размещены здесь</p>
-</div>
+<div class="section-content"><div class="news-empty" role="status"><div aria-hidden="true" class="news-empty-icon"><i class="far fa-newspaper"></i></div><h3>Новые публикации появятся в этом разделе</h3><p>На данный момент на сайте нет опубликованных новостей. Раздел предназначен для официальных сообщений и обновлений организации.</p></div></div>
 </div>
 </section>
 <section class="section section-dark" id="partners">
 <div class="container">
 <div class="section-title">
-<h2>Наши партнеры</h2>
+<h2>Внешние ресурсы и организации</h2>
 </div>
 <div class="partners-section">
-<div class="nav-menu">
+<p class="partners-disclaimer">Ссылки и изображения приведены в информационных целях. Их размещение не подтверждает наличие официального партнёрства, совместных проектов, аффилированности или поддержки со стороны указанных организаций.</p><div class="nav-menu">
 <div class="nav-item">
-<a href="#partners"><i class="fas fa-handshake"></i> Наши партнеры</a>
-</div>
-<div class="nav-item">
-<a href="certificate.html"><i class="fas fa-file-certificate"></i> Свидетельство о регистрации</a>
+<a href="certificate.html"><i class="fas fa-file-lines"></i> Свидетельство о регистрации</a>
 </div>
 <div class="nav-item">
 <a href="ustav.html"><i class="fas fa-file-contract"></i> Устав МОО</a>
@@ -1395,48 +1825,48 @@ onclick="window.location.href='region.html?region=калининград'">
 <a href="форма связ.html"><i class="fas fa-envelope"></i> Связаться с нами</a>
 </div>
 <div class="nav-item">
-<a href="сотруд.html">Наши сотрудники и Активисты</a>
+<a href="сотруд.html"><i aria-hidden="true" class="fas fa-users"></i> Наши сотрудники и активисты</a>
 </div>
 <div class="nav-item">
 <a href="predprinimatelstvo.html"><i class="fas fa-briefcase"></i> Развитие предпринимательства</a>
 </div>
 </div>
 <div class="partners-grid">
-<a href="https://sledcom.ru" target="_blank" class="partner-card">
+<a aria-label="СЛЕДСТВЕННЫЙ КОМИТЕТ РФ — открыть внешний сайт" class="partner-card" href="https://sledcom.ru" rel="e f n noopener noreferrer o p r" target="_blank">
 <div class="partner-img">
-<img src="1.png" alt="СЛЕДСТВЕННЫЙ КОМИТЕТ РФ">
+<img alt="СЛЕДСТВЕННЫЙ КОМИТЕТ РФ" decoding="async" loading="lazy" src="1.png"/>
 </div>
 <div class="partner-info">
 <h3>СЛЕДСТВЕННЫЙ КОМИТЕТ РФ</h3>
 </div>
 </a>
-<a href="https://epp.genproc.gov.ru/web/gprf" target="_blank" class="partner-card">
+<a aria-label="ГЕНЕРАЛЬНАЯ ПРОКУРАТУРА РОССИЙСКОЙ ФЕДЕРАЦИИ — открыть внешний сайт" class="partner-card" href="https://epp.genproc.gov.ru/web/gprf" rel="e f n noopener noreferrer o p r" target="_blank">
 <div class="partner-img">
-<img src="2.png" alt="ГЕНЕРАЛЬНАЯ ПРОКУРАТУРА РОССИЙСКОЙ ФЕДЕРАЦИИ">
+<img alt="ГЕНЕРАЛЬНАЯ ПРОКУРАТУРА РОССИЙСКОЙ ФЕДЕРАЦИИ" decoding="async" loading="lazy" src="2.png"/>
 </div>
 <div class="partner-info">
 <h3>ГЕНЕРАЛЬНАЯ ПРОКУРАТУРА РОССИЙСКОЙ ФЕДЕРАЦИИ</h3>
 </div>
 </a>
-<a href="https://compronet.info" target="_blank" class="partner-card">
+<a aria-label="МИРОВОЕ СООБЩЕСТВО Межгосударственного агенства специальных расследований и противодействия коррупции — открыть внешний сайт" class="partner-card" href="https://compronet.info" rel="e f n noopener noreferrer o p r" target="_blank">
 <div class="partner-img">
-<img src="3.png" alt="МИРОВОЕ СООБЩЕСТВО Межгосударственного агенства специальных расследований и противодействия коррупции">
+<img alt="МИРОВОЕ СООБЩЕСТВО Межгосударственного агенства специальных расследований и противодействия коррупции" decoding="async" loading="lazy" src="3.png"/>
 </div>
 <div class="partner-info">
 <h3>МИРОВОЕ СООБЩЕСТВО Межгосударственного агенства специальных расследований и противодействия коррупции</h3>
 </div>
 </a>
-<a href="https://мвд.рф" target="_blank" class="partner-card">
+<a aria-label="МИНИСТЕРСТВО ВНУТРЕННИХ ДЕЛ РОССИЙСКОЙ ФЕДЕРАЦИИ — открыть внешний сайт" class="partner-card" href="https://мвд.рф" rel="e f n noopener noreferrer o p r" target="_blank">
 <div class="partner-img">
-<img src="4.png" alt="МИНИСТЕРСТВО ВНУТРЕННИХ ДЕЛ РОССИЙСКОЙ ФЕДЕРАЦИИ">
+<img alt="МИНИСТЕРСТВО ВНУТРЕННИХ ДЕЛ РОССИЙСКОЙ ФЕДЕРАЦИИ" decoding="async" loading="lazy" src="4.png"/>
 </div>
 <div class="partner-info">
 <h3>МИНИСТЕРСТВО ВНУТРЕННИХ ДЕЛ РОССИЙСКОЙ ФЕДЕРАЦИИ</h3>
 </div>
 </a>
-<a href="https://rpsmb.ru" target="_blank" class="partner-card">
+<a aria-label="РОССИЙСКИЙ ПРОФСОЮЗ РАБОТНИКОВ — открыть внешний сайт" class="partner-card" href="https://rpsmb.ru" rel="e f n noopener noreferrer o p r" target="_blank">
 <div class="partner-img">
-<img src="prof.png" alt="Российский профсоюз работников среднего и малого бизнеса">
+<img alt="Российский профсоюз работников среднего и малого бизнеса" decoding="async" loading="lazy" src="prof.png"/>
 </div>
 <div class="partner-info">
 <h3> РОССИЙСКИЙ ПРОФСОЮЗ РАБОТНИКОВ</h3>
@@ -1446,8 +1876,8 @@ onclick="window.location.href='region.html?region=калининград'">
 <div class="contact-section" id="contact">
 <div class="contact-content">
 <h2>Связаться с нами</h2>
-<p>Есть вопросы или предложения? Напишите нам, и мы обязательно ответим!</p>
-<a href="форма связ.html" class="contact-btn">Написать сообщение</a>
+<p>Есть вопросы или предложения? Напишите нам, и мы обязательно ответим!</p><div class="contact-details"><a class="contact-detail" href="tel:+74993913334"><i aria-hidden="true" class="fas fa-phone"></i><span class="contact-detail-label">Телефон</span><strong>+7 (499) 391-33-34</strong></a><a class="contact-detail" href="tel:+79263844418"><i aria-hidden="true" class="fas fa-mobile-screen-button"></i><span class="contact-detail-label">Телефон</span><strong>+7 (926) 384-44-18</strong></a><a class="contact-detail" href="mailto:korrup-net@mail.ru"><i aria-hidden="true" class="fas fa-envelope"></i><span class="contact-detail-label">Электронная почта</span><strong>korrup-net@mail.ru</strong></a><a class="contact-detail" href="https://korrup-net.ru/" rel="e f n noopener noreferrer o p r" target="_blank"><i aria-hidden="true" class="fas fa-globe"></i><span class="contact-detail-label">Сайт</span><strong>www.korrup-net.ru</strong></a><a class="contact-detail" href="https://t.me/korrupnet" rel="e f n noopener noreferrer o p r" target="_blank"><i aria-hidden="true" class="fab fa-telegram"></i><span class="contact-detail-label">Telegram</span><strong>@korrupnet</strong></a></div>
+<a class="contact-btn" href="форма связ.html">Написать сообщение</a>
 </div>
 </div>
 </div>
@@ -1496,52 +1926,50 @@ onclick="window.location.href='region.html?region=калининград'">
 </li>
 <li>
 <i class="fab fa-telegram"></i>
-<a href="https://t.me/korrupnet" target="_blank" style="color: #ccc; text-decoration: none;">@korrupnet</a>
+<a href="https://t.me/korrupnet" rel="noopener noreferrer" style="color: #ccc; text-decoration: none;" target="_blank">@korrupnet</a>
 </li>
 </ul>
 </div>
 </div>
 <div class="copyright" id="copyright">
-&copy; 2025 Комиссия по противодействию коррупции. Все права защищены.
+© 2025 Комиссия по противодействию коррупции. Все права защищены.
 </div>
 </div>
 </footer>
-<a href="#" class="back-to-top" id="backToTop">
+<a aria-label="Наверх" class="back-to-top" href="#" id="backToTop">
 <i class="fas fa-arrow-up"></i>
 </a>
-
 <!-- Модальное окно: Калмыкия -->
-<div class="modal" id="reportsModal">
-<span class="close-modal" id="closeModal">&times;</span>
+<div aria-hidden="true" aria-label="Дополнительная информация" aria-labelledby="reportsModalTitle" aria-modal="true" class="modal" id="reportsModal" role="dialog" tabindex="-1">
+<button aria-label="Закрыть окно" class="close-modal modal-close-button" id="closeModal" type="button">×</button>
 <div class="modal-content">
-<img src="rabota1.jpg" alt="Отчет комиссии по противодействию коррупции по Республике Калмыкия">
-<img src="rabota2.jpg" alt="Подпись председателя Регионального отделения">
+<img alt="Отчет комиссии по противодействию коррупции по Республике Калмыкия" src="rabota1.jpg"/>
+<img alt="Подпись председателя Регионального отделения" src="rabota2.jpg"/>
 </div>
 </div>
-
 <!-- Модальное окно: Сибирский ФО -->
-<div class="modal-sfo" id="sfoModal">
+<div aria-hidden="true" aria-labelledby="sfoModalTitle" aria-modal="true" class="modal-sfo" id="sfoModal" role="dialog" tabindex="-1">
 <div class="modal-sfo-content">
-<span class="close-sfo-modal" onclick="document.getElementById('sfoModal').style.display='none'">&times;</span>
-<h2>Документы по Сибирскому федеральному округу</h2>
+<button aria-label="Закрыть окно" class="close-sfo-modal modal-close-button" type="button">×</button>
+<h2 id="sfoModalTitle">Документы по Сибирскому федеральному округу</h2>
 <div class="sfo-doc-list">
 <div class="sfo-doc-item">
-<a href="Сканировать1 — копия.PDF" target="_blank" download>
+<a download="" href="Сканировать1 — копия.PDF" rel="noopener noreferrer" target="_blank">
 <i class="fas fa-file-pdf"></i> Письмо Барнаульской епархии (январь 2025 г.)
 </a>
 </div>
 <div class="sfo-doc-item">
-<a href="текст президенту.docx" download>
+<a download="" href="текст президенту.docx">
 <i class="fas fa-file-word"></i> Обращение Корнеева Ю.Б. к Президенту РФ
 </a>
 </div>
 <div class="sfo-doc-item">
-<a href="материалы.docx" download>
+<a download="" href="материалы.docx">
 <i class="fas fa-file-word"></i> Решение Бийского городского суда (29.09.2014)
 </a>
 </div>
 <div class="sfo-doc-item">
-<a href="краткая справка — копия (1).docx" download>
+<a download="" href="краткая справка — копия (1).docx">
 <i class="fas fa-file-word"></i> Краткая справка по объекту культурного наследия
 </a>
 </div>
@@ -1551,25 +1979,21 @@ onclick="window.location.href='region.html?region=калининград'">
 </p>
 </div>
 </div>
-
 <!-- === МОДАЛЬНОЕ ОКНО: ДАГЕСТАН === -->
-<div class="modal" id="dagestanModal">
-<span class="close-modal" id="closeDagestanModal">&times;</span>
+<div aria-hidden="true" aria-label="Дополнительная информация" aria-labelledby="dagestanModalTitle" aria-modal="true" class="modal" id="dagestanModal" role="dialog" tabindex="-1">
+<button aria-label="Закрыть окно" class="close-modal modal-close-button" id="closeDagestanModal" type="button">×</button>
 <div class="modal-content">
-<embed src="РОССИЙСКАЯ ФЕДЕРАЦИЯ-1.pdf" type="application/pdf" width="100%" height="80vh">
+<embed height="80vh" src="РОССИЙСКАЯ ФЕДЕРАЦИЯ-1.pdf" type="application/pdf" width="100%"/>
 </div>
 </div>
-
 <!-- === МОДАЛЬНОЕ ОКНО: БИОГРАФИЯ === -->
-<div class="modal-document" id="bioModal">
+<div aria-hidden="true" aria-labelledby="bioModalTitle" aria-modal="true" class="modal-document" id="bioModal" role="dialog" tabindex="-1">
 <div class="modal-document-content">
-<span class="close-document-modal" onclick="document.getElementById('bioModal').style.display='none'">&times;</span>
-<h2>Биография</h2>
+<button aria-label="Закрыть окно" class="close-document-modal modal-close-button" onclick="document.getElementById('bioModal').style.display='none'" type="button">×</button>
+<h2 id="bioModalTitle">Биография</h2>
 <p><strong>Дегтярев Вячеслав Николаевич</strong> — (22.04.1958г. город Рязань).</p>
-
 <h3>Образование:</h3>
 <p>Высшее (ЭПиАПУ), Окончил ТАШПИ в 1985 г. В городе Чирчик, УзССР</p>
-
 <h3>Места работы:</h3>
 <ul>
 <li><strong>Ташкентское Монтажное Управление ПромСвязьМонтаж</strong></li>
@@ -1590,41 +2014,30 @@ onclick="window.location.href='region.html?region=калининград'">
 <li><strong>С 2014г.</strong> руководитель социально-экономического и юридического департаментов партии «Развития предпринимательства» РФ.</li>
 <li><strong>С 2018г. по настоящее время</strong> советник президента комиссии по борьбе с коррупцией – Бояркина А.В.</li>
 </ul>
-
 <h3>Семейное положение:</h3>
 <p>Женат, с 1979 г.</p>
 </div>
 </div>
-
 <!-- === МОДАЛЬНОЕ ОКНО: НОВОЕ ПОКОЛЕНИЕ === -->
-<div class="modal-document" id="newGenerationModal">
+<div aria-hidden="true" aria-labelledby="newGenerationModalTitle" aria-modal="true" class="modal-document" id="newGenerationModal" role="dialog" tabindex="-1">
 <div class="modal-document-content">
-<span class="close-document-modal" onclick="document.getElementById('newGenerationModal').style.display='none'">&times;</span>
-<h2>ПРОГРАММА РАЗВИТИЯ МОЛОДЁЖНОЙ ОРГАНИЗАЦИИ "НОВОЕ ПОКОЛЕНИЕ"</h2>
+<button aria-label="Закрыть окно" class="close-document-modal modal-close-button" onclick="document.getElementById('newGenerationModal').style.display='none'" type="button">×</button>
+<h2 id="newGenerationModalTitle">ПРОГРАММА РАЗВИТИЯ МОЛОДЁЖНОЙ ОРГАНИЗАЦИИ "НОВОЕ ПОКОЛЕНИЕ"</h2>
 <p style="text-align: center; font-style: italic; margin-bottom: 30px;">При Общероссийском профсоюзе работников среднего и малого бизнеса и Межрегиональной общественной организации "Комиссия по противодействию коррупции"</p>
-
 <p>Организация опирается на уставы Общероссийского профсоюза работников среднего и малого бизнеса и Межрегиональной общественной организации "Комиссия по противодействию коррупции".</p>
-
 <p><strong>Председатель Молодёжной организации "Новое Поколение":</strong> Сосна Матвей Никитич, член организации "Комиссия по противодействию коррупции", находящийся в должности "Руководитель отдела информационной безопасности" при Президенте организации.</p>
-
 <p><strong>Куратор Молодёжной организации:</strong> Дегтярев Вячеслав Николаевич, член организации "Комиссия по противодействию коррупции", находящийся в должности "Советник юридического и социально-экономического департаментов" при Президенте организации.</p>
-
 <h3>Общая концепция</h3>
 <p>Программа Развития Молодёжной Организации "Новое Поколение" — это естественный путь развития Предпринимательства в РФ. Программа опирается на:</p>
 <ul>
 <li>Рыночный принцип развития</li>
 <li>Развитие демократических процедур</li>
 </ul>
-
 <p>В суете наших многочисленных проблем мы забыли такие прописные истины, что каждый из нас хозяин и вершитель своей судьбы. Наша деловая активность — это наш принцип. Высокая деловая репутация и человеческая порядочность — залог нашего успеха. По-деловому объединим наши возможности и сделаем экономический прорыв для каждого Предпринимателя, а значит и для нашей страны в целом.</p>
-
 <p><strong>Задача данной Программы</strong> — создать условия для Предпринимателей Малого и Среднего Бизнеса на принципах развития рыночной экономики такими, чтобы в результате количество Предпринимателей увеличивалось. Одновременно данной Программой выполняется и государственная задача комплексного развития Малого и Среднего Предпринимательства на всей территории РФ.</p>
-
 <h3>Основная идеология программы «Новое Поколение»</h3>
 <p>Предприниматели — хозяева своего дела, объединяются в свою собственную Организацию по всей России в каждом городе для того, чтобы решать свои собственные проблемы.</p>
-
 <p>Всем понятно древнее изречение, что «из многих малых выходит одно большое», именно это и ляжет в основу нашей Организации. Каждый Предприниматель является сильным человеком и хозяином своего дела, но перед административными барьерами, перед огромной армией коррумпированной бюрократии, перед Крупным Бизнесом, мы оказываемся слабым звеном. Объединившись в свою собственную Организацию, мы обяжем всех разговаривать с нами не на командном жаргоне, а на современном языке сотрудничества, общественной заинтересованности и диалога. Реальная демократия на рыночных принципах — наша базовая позиция.</p>
-
 <h3>Основные положения</h3>
 <p>Объединившись в свою собственную Организацию, мы сами для себя будем решать следующие вопросы:</p>
 <ol>
@@ -1664,48 +2077,31 @@ onclick="window.location.href='region.html?region=калининград'">
 <li>Участвовать в проведении взаимосогласованных мероприятий и совместных акций</li>
 <li>Использовать свои возможности для освещения в средствах массовой информации совместной деятельности «Сторон»</li>
 </ol>
-
 <h3>1. Правовая защита</h3>
 <p>Каждый Предприниматель знает, что без правовой защиты Бизнес делать невозможно. Каждый пытается разрешить на своем уровне эту задачу. В полной мере не всем удается решить этот вопрос. А миллионам Предпринимателей просто не под силу решение этого вопроса в принципе из-за целого комплекса устоявшихся традиционных порядков на местах. Поэтому приходится мириться с существующим положением дел и заниматься Бизнесом, беря при этом на себя большие риски нестабильности своего собственного Бизнеса.</p>
-
 <p>В таких условиях развитие Малого и Среднего Бизнеса невозможно, но жизнь заставляет идти на риск, который создает почву для несоблюдения требований существующего законодательства. Следствием этого является ситуация, в которой хорошо себя чувствуют те, кто не заинтересован в становлении законности, и на этом наживается и своим существованием тормозит демократические процессы в развитии Малого и Среднего Предпринимательства. Поэтому <strong>правовая защита для развития Малого и Среднего Бизнеса стоит на первом месте</strong>. Стабильность и уверенность в завтрашнем дне каждого Предпринимателя — вот залог развития Предпринимателя и его сектора экономики.</p>
-
 <h3>2. Юридическая консультационная поддержка</h3>
 <p>Развитие демократии в нашей стране одновременно подразумевает и неукоснительное соблюдение законов. Порой Предприниматели по незнанию и в связи с отсутствием в своем штате опытных юристов могут не соблюдать действующее законодательство или изначально планировать свой небольшой Бизнес с нарушениями. Такие действия опасны тем, что, нарушив раз, ему приходится и дальше идти по этому пути, не способствуя развитию своего личного цивилизованного Бизнеса. Следствием является нестабильность и большие риски.</p>
-
 <p>Правовая защита и юридическая консультационная поддержка — это единый блок вопросов, которые будут решаться одновременно. Однако, многие организации уже пытались решить этот вопрос. И история показала, что этот вопрос существующими ранее организациями решен не был. Причина в том, что, первое — его решали не в комплексе со всеми другими вопросами развития Предпринимательства, второе — его решали в отдалении от самих Предпринимателей и за отдельные, причем большие для Предпринимателя, деньги.</p>
-
 <p>Решение этого очень важного вопроса в рамках Развития Молодёжной Организации "Новое Поколение" будет <strong>бесплатно</strong> и непосредственно на местах. Для этого структура общественной Организации предусматривает первичные организации в местах локализации Предпринимателей. Первичные организации позволят максимально эффективно решать правовые вопросы и способствовать профилактической работе по недопущению на практике возникновения неправовых ситуаций.</p>
-
 <h3>3. Финансово-кредитная поддержка</h3>
 <p>Развитие Предпринимательства без оборотных средств или финансово-кредитной поддержки невозможно. На сегодняшний момент существующая банковская система объективно не в состоянии оказывать подобные услуги — присутствует слишком много рисков.</p>
-
 <p>Развитие Молодёжной Организации "Новое Поколение" базируется на принципах рыночной экономики. В первую очередь это касается механизма финансово-кредитной поддержки Предпринимателей. Констатируем, что на сегодня такого механизма в России нет. Реализовать такой механизм по требованиям подразделений кредитных комитетов банков для Предпринимателей очень сложно.</p>
-
 <p>Интересным решением в Программе «Новое поколение» является то, что структурное построение общественной Организации осуществляется по принципу, позволяющему реализовать скоринговый подход на практике. Молодёжная Организация будет иметь первичные организации в среде Предпринимателей, которые позволят отслеживать максимально сложную скоринговую систему.</p>
-
 <p>Программой предусматривается учреждение финансовой структуры, задача которой состоит в обеспечении финансово-кредитной поддержки Предпринимателей.</p>
-
 <p>Программа предусматривает разработку <strong>Кодекса "Новое Поколение"</strong> и <strong>третейского суда</strong>. В комплексе получается рабочая скоринговая система, которая практически исключает все риски и не входит в противоречие с принципами построения и развития организации в целом.</p>
-
 <h3>Кодекс "Новое Поколение"</h3>
 <p>Кодекс подразумевает правила ведения деловых взаимоотношений в рамках «Новое Поколение». Как уже упоминалось выше, все вместе, объединившись в свою единую Организацию, мы являемся той экономической силой, которая интересна и крупным товаропроизводителям. Для того, чтобы быть организованной структурой, и на равных вести деловые взаимоотношения с Крупным Бизнесом и Крупными Мировыми Товаропроизводителями, нам внутри Организации необходимо разработать свои правила, с которыми будут знакомы и наши потенциальные Деловые Партнеры — это и будет Кодекс «Новое Поколение».</p>
-
 <h3>Третейский суд в рамках Кодекса «Новое Поколение»</h3>
 <p>Действующие процессуальные нормы в РФ не всегда подходят для Предпринимателя. На практике, две недели простоя могут обернуться для Предпринимателя реальной угрозой банкротства. Поэтому в рамках Кодекса «Новое Поколение» будет разработан Третейский суд. Третейский суд, состоящий из самих Предпринимателей, позволит внутри Организации более оперативно решать конфликтные ситуации, не доводить никого до угрозы банкротства.</p>
-
 <h3>4. Задачи социального обеспечения</h3>
 <p>Перед «Новое Поколение» стоит задача поднять престиж Предпринимательства в России. Все, что было описано выше, поможет на общественной и экономической основе сделать экономический прорыв в данном секторе экономики. Только выход на проектную мощность позволит увеличить вклад в ВВП страны более чем в два раза. Дальнейшее же развитие предполагает очевидный дальнейший рост за счет пополнения рядов Предпринимателей новыми членами «Новое Поколение».</p>
-
 <p>Однако, в основе нашей программы не только экономические преобразования, но и обычные человеческие ценности, такие, как <strong>Взаимовыручка, Ответственность, Порядочность, Уважение</strong>. Поэтому Программой предполагается развитие спортивных секций, которые дети членов «Новое Поколение» будут посещать на бесплатной основе, для того чтобы способствовать объединению Предпринимателей и на бытовом уровне. Программа также предполагает проведение общественных мероприятий, которые способствуют объединению и продвижению идей «Новое Поколение».</p>
-
 <h3>5. Заключительные положения</h3>
 <p>Программа включает в себя полноценное развитие предложенного проекта для расширения Малого и Среднего Бизнеса. Как видно из программы, она написана не в административном стиле и не в стиле чиновников, тем не менее, ее суть понятна обычному Предпринимателю, который ежедневно сталкивается с реальными проблемами предпринимательства. Истина проста. Нам не нужны декларативные лозунги — нам нужны практические шаги на рыночной основе, причем, под всеобщим контролем. Это и есть наш подход, который всем понятен.</p>
-
 <p><strong>Задача Молодёжной Организации «Новое Поколение»</strong> — это сопровождение Предпринимателей и помощь в переходе из Индивидуального Предпринимательства в Малый Бизнес, из Малого Бизнеса в Средний, из Среднего в Крупный Бизнес!</p>
 </div>
 </div>
-
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 const currentYear = new Date().getFullYear();
@@ -1730,26 +2126,38 @@ setInterval(updateDateTime, 1000);
 
 const toggleButton = document.getElementById('accessibilityToggle');
 const body = document.body;
-if (localStorage.getItem('lowVisionMode') === 'enabled') {
+let savedLowVision = false;
+try { savedLowVision = localStorage.getItem('lowVisionMode') === 'enabled'; } catch (e) {}
+if (savedLowVision) {
 body.classList.add('low-vision');
 toggleButton.innerHTML = '<i class="fas fa-eye"></i> <span>Обычная версия</span>';
+toggleButton.setAttribute('aria-pressed', 'true');
 }
 toggleButton.addEventListener('click', function() {
 body.classList.toggle('low-vision');
 if (body.classList.contains('low-vision')) {
 toggleButton.innerHTML = '<i class="fas fa-eye"></i> <span>Обычная версия</span>';
-localStorage.setItem('lowVisionMode', 'enabled');
+toggleButton.setAttribute('aria-pressed', 'true');
+try { localStorage.setItem('lowVisionMode', 'enabled'); } catch (e) {}
 } else {
 toggleButton.innerHTML = '<i class="fas fa-low-vision"></i> <span>Версия для слабовидящих</span>';
-localStorage.setItem('lowVisionMode', 'disabled');
+toggleButton.setAttribute('aria-pressed', 'false');
+try { localStorage.setItem('lowVisionMode', 'disabled'); } catch (e) {}
 }
 });
 
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 menuToggle.addEventListener('click', () => {
-mainNav.classList.toggle('active');
+const isOpen = mainNav.classList.toggle('active');
+menuToggle.setAttribute('aria-expanded', String(isOpen));
+menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
 });
+mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+mainNav.classList.remove('active');
+menuToggle.setAttribute('aria-expanded', 'false');
+menuToggle.setAttribute('aria-label', 'Открыть меню');
+}));
 
 const backToTop = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
@@ -1811,6 +2219,45 @@ const newGenerationModal = document.getElementById('newGenerationModal');
 window.addEventListener('click', (e) => {
 if (e.target === newGenerationModal) {
 newGenerationModal.style.display = 'none';
+}
+});
+
+
+// Единое управление модальными окнами: Escape, фокус и закрытие по фону.
+let lastModalTrigger = null;
+window.openSiteModal = function(id, trigger) {
+const modalEl = document.getElementById(id);
+if (!modalEl) return;
+lastModalTrigger = trigger || document.activeElement;
+modalEl.style.display = 'flex';
+modalEl.setAttribute('aria-hidden', 'false');
+const close = modalEl.querySelector('.modal-close-button');
+if (close) close.focus(); else modalEl.focus();
+};
+function closeSiteModal(modalEl) {
+if (!modalEl) return;
+modalEl.style.display = 'none';
+modalEl.setAttribute('aria-hidden', 'true');
+if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') lastModalTrigger.focus();
+}
+document.querySelectorAll('.modal,.modal-sfo,.modal-document').forEach(modalEl => {
+modalEl.querySelectorAll('.modal-close-button').forEach(btn => btn.addEventListener('click', () => closeSiteModal(modalEl)));
+modalEl.addEventListener('click', event => { if (event.target === modalEl) closeSiteModal(modalEl); });
+});
+document.addEventListener('keydown', event => {
+if (event.key === 'Escape') {
+const opened = document.querySelector('.modal[style*="display: flex"],.modal-sfo[style*="display: flex"],.modal-document[style*="display: flex"]');
+if (opened) closeSiteModal(opened);
+} else if (event.key === 'Tab') {
+const opened = document.querySelector('.modal[style*="display: flex"],.modal-sfo[style*="display: flex"],.modal-document[style*="display: flex"]');
+if (opened) {
+const focusable = Array.from(opened.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+if (focusable.length) {
+const first = focusable[0], last = focusable[focusable.length - 1];
+if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+}
 }
 });
 
