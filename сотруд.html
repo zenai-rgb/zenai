@@ -206,25 +206,254 @@
             .filter-row { flex-direction: column; align-items: flex-start; }
             .letter-btn { width: auto; min-width: 36px; }
         }
+
+        /* ===== Premium Institutional Design — визуальная система главной страницы ===== */
+        :root {
+            --navy-deep: #071a35;
+            --navy: #0b2b55;
+            --navy-mid: #123d70;
+            --gold: #b9975b;
+            --gold-light: #e4d1aa;
+            --paper: #f5f7fa;
+            --ink: #17263a;
+            --muted: #66758a;
+            --line: #dce3eb;
+            --shadow: 0 18px 48px rgba(8,29,58,.10);
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 110px; max-width: 100%; overflow-x: clip; }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        .container { max-width: 1280px; padding-left: 32px; padding-right: 32px; }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            padding: 14px 0;
+            background: rgba(6,29,67,.97);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 30px rgba(3,18,43,.18);
+            border-bottom: 1px solid rgba(223,201,158,.28);
+        }
+        .header-top { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:82px; }
+        .logo { display:flex; align-items:center; justify-content:flex-start; gap:18px; margin:0; min-width:0; }
+        .logo-img {
+            flex:0 0 76px; width:76px; height:76px; border-radius:0;
+            background:transparent; padding:3px; box-shadow:none;
+        }
+        .logo-img img { width:100%; height:100%; object-fit:contain; }
+        .logo-text { text-align:left; min-width:0; }
+        .logo-title {
+            color:#fff; font-family:'PT Serif',Georgia,serif;
+            font-size:clamp(1.05rem,1.7vw,1.45rem); line-height:1.25; letter-spacing:.01em;
+        }
+        .logo-subtitle {
+            color:rgba(255,255,255,.72); font-size:.78rem; letter-spacing:.09em;
+            text-transform:uppercase; margin-top:5px;
+        }
+        .back-link {
+            position:static; flex:0 0 auto; display:inline-flex; align-items:center; gap:10px;
+            padding:12px 16px; border:1px solid rgba(223,201,158,.55); border-radius:2px;
+            background:transparent; color:var(--gold-light); font-size:.78rem;
+            letter-spacing:.06em; text-transform:uppercase;
+        }
+        .back-link:hover { background:var(--gold); color:var(--navy-deep); }
+        .hero {
+            min-height:340px; display:flex; align-items:center; text-align:left;
+            padding:76px 0 82px; position:relative; isolation:isolate;
+            background:#071a35 url('https://cdn.culture.ru/images/dbaf51d3-1bdf-52f0-a516-7834d841b119') center 42%/cover no-repeat;
+        }
+        .hero::before {
+            content:""; position:absolute; inset:0; z-index:-1;
+            background:linear-gradient(90deg,rgba(4,20,47,.95) 0%,rgba(5,31,69,.82) 58%,rgba(5,31,69,.48) 100%);
+        }
+        .hero-content { width:100%; max-width:1280px; margin:0 auto; }
+        .hero-kicker {
+            color:var(--gold-light); font-size:.78rem; font-weight:700;
+            letter-spacing:.16em; text-transform:uppercase; margin-bottom:18px;
+        }
+        .hero-title {
+            max-width:900px; color:#fff; font-family:'PT Serif',Georgia,serif;
+            font-size:clamp(2.4rem,5vw,4.2rem); line-height:1.1; letter-spacing:-.025em;
+            margin:0 0 20px; text-shadow:none;
+        }
+        .hero-description {
+            max-width:760px; color:rgba(255,255,255,.84);
+            font-size:clamp(1rem,1.6vw,1.2rem); line-height:1.75; margin:0;
+        }
+        .section { padding:clamp(54px,7vw,88px) 0; scroll-margin-top:110px; }
+        .section-light { background:#f5f7fa; }
+        .section-title { margin-bottom:46px; }
+        .section-title h2 {
+            color:var(--navy-deep); font-family:'PT Serif',Georgia,serif;
+            font-size:clamp(2rem,3.4vw,2.8rem); font-weight:700; letter-spacing:-.02em;
+            margin-bottom:0;
+        }
+        .section-title h2:after {
+            width:54px; height:3px; bottom:-19px; border-radius:0; background:var(--gold);
+        }
+        .filters {
+            background:#fff; border:1px solid var(--line); border-top:3px solid var(--gold);
+            border-radius:2px; padding:clamp(20px,3vw,32px); margin:0 auto 34px;
+            box-shadow:0 10px 30px rgba(8,29,58,.055);
+        }
+        .filter-group { margin-bottom:20px; min-width:0; }
+        .filter-group:last-child { margin-bottom:0; }
+        .filter-group label {
+            color:var(--navy); font-size:.82rem; font-weight:700;
+            letter-spacing:.035em; margin-bottom:9px;
+        }
+        .filter-row { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+        select, .search-control input, .filters button {
+            min-height:44px; border:1px solid #cfd8e3; border-radius:2px;
+            background:#fff; color:var(--ink); font:400 .92rem 'Roboto',Arial,sans-serif;
+        }
+        select { width:min(100%,520px); padding:10px 14px; }
+        select:focus, .search-control input:focus {
+            outline:3px solid rgba(185,151,91,.25); border-color:var(--gold);
+        }
+        .search-control { position:relative; max-width:680px; }
+        .search-control i { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:var(--muted); }
+        .search-control input { width:100%; padding:11px 15px 11px 43px; }
+        .letter-btn {
+            width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center;
+            border:1px solid var(--line); border-radius:2px; background:#f7f9fc;
+            color:var(--navy); font-weight:700; cursor:pointer;
+        }
+        .letter-btn:hover, .letter-btn.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+        #resetFilters {
+            min-height:42px; padding:10px 18px; border:1px solid var(--navy);
+            border-radius:2px; background:var(--navy); color:#fff; cursor:pointer;
+            font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+        }
+        #resetFilters:hover { background:var(--gold); border-color:var(--gold); color:var(--navy-deep); }
+        .results-meta { max-width:1160px; margin:0 auto 18px; color:var(--muted); font-size:.86rem; }
+        .staff-grid {
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+            gap:24px; max-width:1160px; margin:0 auto;
+        }
+        .staff-card {
+            min-width:0; padding:30px 26px 28px; text-align:left;
+            background:#fff; border:1px solid var(--line); border-top:3px solid var(--gold);
+            border-radius:2px; box-shadow:0 8px 24px rgba(9,31,65,.055);
+            transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+        }
+        .staff-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+        .staff-card.former { border:1px dashed #8db6d0; border-top:3px dashed #8db6d0; }
+        .staff-card.former .staff-photo { filter:grayscale(60%); }
+        .staff-card.deceased { border:1px solid #d52b1e; border-top:3px solid #d52b1e; box-shadow:0 8px 24px rgba(213,43,30,.10); }
+        .staff-card.deceased::after { top:22px; right:-64px; font-size:9px; }
+        .staff-photo {
+            width:76px; height:76px; margin:0 0 22px; border-radius:2px;
+            background:linear-gradient(135deg,var(--navy-deep),var(--navy-mid));
+            border:1px solid rgba(185,151,91,.55);
+        }
+        .staff-photo i { font-size:2rem; color:var(--gold-light); }
+        .staff-info h3 {
+            color:var(--navy-deep); font:700 1.18rem/1.35 'PT Serif',Georgia,serif;
+            margin-bottom:12px;
+        }
+        .staff-position {
+            color:var(--navy-mid); font:700 .88rem/1.55 'Roboto',Arial,sans-serif;
+            margin-bottom:13px;
+        }
+        .staff-description {
+            color:var(--muted); font:400 .86rem/1.7 'Roboto',Arial,sans-serif;
+            padding-top:12px; margin-bottom:16px; border-top:1px solid var(--line);
+        }
+        .staff-status-former {
+            color:#527e9b; background:#f0f6fa; border-left:2px solid #8db6d0;
+            padding:9px 11px; font:500 .78rem/1.5 'Roboto',Arial,sans-serif;
+        }
+        .staff-status-deceased {
+            color:#b42318; background:#fff4f2; border-left:2px solid #d52b1e;
+            padding:9px 11px; font:700 .78rem/1.5 'Roboto',Arial,sans-serif;
+        }
+        .staff-btn, .activist-btn {
+            display:inline-flex; align-items:center; justify-content:center;
+            padding:12px 18px; border:1px solid var(--navy); border-radius:2px;
+            background:var(--navy); color:#fff; font:700 .76rem 'Roboto',Arial,sans-serif;
+            letter-spacing:.06em; text-transform:uppercase;
+        }
+        .staff-btn:hover, .activist-btn:hover { background:var(--gold); border-color:var(--gold); color:var(--navy-deep); }
+        .activists-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); max-width:900px; gap:24px; margin:0 auto; }
+        .activist-card {
+            display:flex; align-items:center; gap:24px; padding:28px;
+            text-align:left; background:#fff; border:1px solid var(--line);
+            border-left:3px solid var(--gold); border-radius:2px; box-shadow:0 8px 24px rgba(9,31,65,.055);
+        }
+        .activist-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+        .activist-icon { flex:0 0 64px; width:64px; height:64px; margin:0; border-radius:2px; background:var(--navy); }
+        .activist-icon i { color:var(--gold-light); font-size:1.65rem; }
+        .activist-info { min-width:0; }
+        .activist-info h3 { color:var(--navy-deep); font:700 1.12rem 'PT Serif',Georgia,serif; margin-bottom:8px; }
+        .activist-info p { color:var(--muted); font-size:.88rem; line-height:1.65; margin-bottom:14px; }
+        .no-results { max-width:1160px; margin:24px auto 0; padding:22px; background:#fff; border-left:3px solid var(--gold); color:var(--muted); }
+        [hidden] { display:none !important; }
+        a, button { -webkit-tap-highlight-color:transparent; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline:3px solid #d5ad68; outline-offset:3px;
+        }
+        @media (max-width:760px) {
+            .container { padding-left:20px; padding-right:20px; }
+            header { padding:10px 0; }
+            .header-top { align-items:flex-start; flex-direction:column; gap:12px; }
+            .logo { gap:13px; }
+            .logo-img { flex-basis:58px; width:58px; height:58px; }
+            .logo-title { font-size:1rem; }
+            .logo-subtitle { font-size:.65rem; line-height:1.5; }
+            .back-link { padding:9px 12px; font-size:.7rem; }
+            .hero { min-height:290px; padding:58px 0; }
+            .hero-title { font-size:clamp(2rem,9vw,3rem); }
+            .section { padding:54px 0; }
+            .section-title { margin-bottom:38px; }
+            .filters { padding:20px 16px; }
+            select, .search-control { width:100%; max-width:none; }
+            .filter-row { gap:7px; }
+            .letter-btn { width:36px; height:36px; }
+            .staff-grid { grid-template-columns:1fr; gap:16px; }
+            .staff-card { padding:24px 20px; }
+            .activist-card { align-items:flex-start; padding:22px 18px; gap:16px; }
+            .activist-icon { flex-basis:54px; width:54px; height:54px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+        }
+
     </style>
 </head>
 <body>
     <header>
         <div class="container">
-            <a href="index.html" class="back-link">
-                <i class="fas fa-arrow-left"></i> Вернуться на главную
-            </a>
-            <div class="logo">
-                <div class="logo-img">
-                    <img src="logo-kpk-копия.png" alt="Логотип Комиссии по противодействию коррупции">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-img">
+                        <img src="logo-kpk-копия.png" alt="Логотип Комиссии по противодействию коррупции">
+                    </div>
+                    <div class="logo-text">
+                        <div class="logo-title">Комиссия по противодействию коррупции</div>
+                        <div class="logo-subtitle">Межрегиональная общественная организация</div>
+                    </div>
                 </div>
-                <div class="logo-text">
-                    <div class="logo-title">Комиссия по противодействию коррупции</div>
-                    <div class="logo-subtitle">Межрегиональная общественная организация</div>
-                </div>
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    <span>На главную</span>
+                </a>
             </div>
         </div>
     </header>
+
+    <section class="hero" aria-labelledby="page-title">
+        <div class="container hero-content">
+            <div class="hero-kicker">Комиссия по противодействию коррупции</div>
+            <h1 id="page-title" class="hero-title">Наши сотрудники и активисты</h1>
+            <p class="hero-description">Команда организации и участники общественных проектов по развитию общественного контроля.</p>
+        </div>
+    </section>
 
     <main>
         <section class="section section-light">
@@ -233,16 +462,23 @@
                     <h2>Наши сотрудники</h2>
                 </div>
 
-                <div class="filters">
+                <div class="filters" aria-label="Поиск и фильтрация сотрудников">
+                    <div class="filter-group search-group">
+                        <label for="staffSearch">Поиск по сотрудникам</label>
+                        <div class="search-control">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="search" id="staffSearch" placeholder="Введите фамилию, имя, отчество или должность" autocomplete="off">
+                        </div>
+                    </div>
                     <div class="filter-group">
-                        <label>Сортировка:</label>
+                        <label for="sortOrder">Сортировка:</label>
                         <select id="sortOrder">
                             <option value="position">По должности (по убыванию)</option>
                             <option value="alphabet">По алфавиту</option>
                         </select>
                     </div>
                     <div class="filter-group">
-                        <label>Фильтр по должности:</label>
+                        <label for="positionFilter">Фильтр по должности:</label>
                         <select id="positionFilter">
                             <option value="">Все должности</option>
                         </select>
@@ -252,17 +488,21 @@
                         <div class="filter-row" id="letterFilter"></div>
                     </div>
                     <div class="filter-group">
-                        <label>Фильтр по региону / направлению:</label>
+                        <label for="regionFilter">Фильтр по региону / направлению:</label>
                         <select id="regionFilter">
                             <option value="">Все направления</option>
                         </select>
                     </div>
                     <div class="filter-row">
-                        <button id="resetFilters">Сбросить фильтры</button>
+                        <button id="resetFilters" type="button">Сбросить фильтры</button>
                     </div>
                 </div>
 
+                <div class="results-meta" aria-live="polite">
+                    <span id="resultsCount"></span>
+                </div>
                 <div class="staff-grid" id="staffGrid"></div>
+                <p class="no-results" id="noResults" hidden>По заданным параметрам сотрудники не найдены. Измените условия поиска или сбросьте фильтры.</p>
 
                 <div id="activ" style="margin-top: 80px;">
                     <div class="section-title">
@@ -482,14 +722,14 @@
             const grid = document.getElementById('staffGrid');
             grid.innerHTML = '';
             sortedData.forEach(s => {
-                const initial = s.name.charAt(0);
                 const region = extractRegion(s.position);
                 const { personal, id } = parseNumbers(s.number);
 
                 const card = document.createElement('div');
                 card.className = 'staff-card';
                 card.dataset.position = s.position;
-                card.dataset.initial = initial;
+                // В исходных данных фамилия стоит первой; фильтр использует её первую букву.
+                card.dataset.initial = (s.name.trim().split(/\s+/)[0] || '').charAt(0).toLocaleUpperCase('ru');
                 card.dataset.region = region;
 
                 // Статусные подписи
@@ -558,11 +798,17 @@
             initials.forEach(letter => {
                 const btn = document.createElement('button');
                 btn.className = 'letter-btn';
+                btn.type = 'button';
+                btn.setAttribute('aria-label', `Фамилии на букву ${letter}`);
                 btn.textContent = letter;
                 btn.dataset.letter = letter;
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.letter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
                     btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
+                    letterContainer.querySelectorAll('.letter-btn').forEach(other => {
+                        if (other !== btn) other.setAttribute('aria-pressed', 'false');
+                    });
                     applyFilters();
                 });
                 letterContainer.appendChild(btn);
@@ -574,20 +820,32 @@
             const reg = document.getElementById('regionFilter').value;
             const activeLetterBtn = document.querySelector('.letter-btn.active');
             const letter = activeLetterBtn ? activeLetterBtn.dataset.letter : '';
+            const query = (document.getElementById('staffSearch')?.value || '').trim().toLocaleLowerCase('ru');
+            let visibleCount = 0;
 
             document.querySelectorAll('.staff-card').forEach(card => {
                 const matchPos = !pos || card.dataset.position === pos;
                 const matchReg = !reg || card.dataset.region === reg;
                 const matchLetter = !letter || card.dataset.initial === letter;
-                card.classList.toggle('hidden', !(matchPos && matchReg && matchLetter));
+                const searchable = `${card.querySelector('h3')?.textContent || ''} ${card.dataset.position || ''}`.toLocaleLowerCase('ru');
+                const matchQuery = !query || searchable.includes(query);
+                const visible = matchPos && matchReg && matchLetter && matchQuery;
+                card.classList.toggle('hidden', !visible);
+                if (visible) visibleCount++;
             });
+
+            const count = document.getElementById('resultsCount');
+            const noResults = document.getElementById('noResults');
+            if (count) count.textContent = `Найдено сотрудников: ${visibleCount}`;
+            if (noResults) noResults.hidden = visibleCount !== 0;
         }
 
         function resetFilters() {
             document.getElementById('positionFilter').value = '';
             document.getElementById('regionFilter').value = '';
+            document.getElementById('staffSearch').value = '';
             document.getElementById('sortOrder').value = 'position';
-            document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.letter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             renderStaff('position');
         }
 
@@ -600,12 +858,12 @@
             });
             document.getElementById('positionFilter').addEventListener('change', applyFilters);
             document.getElementById('regionFilter').addEventListener('change', applyFilters);
+            document.getElementById('staffSearch').addEventListener('input', applyFilters);
             document.getElementById('resetFilters').addEventListener('click', resetFilters);
         });
     </script>
 </body>
 </html>
-
 
 
 
